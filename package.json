@@ -1,0 +1,7 @@
+{
+  "name": "nocebo",
+  "version": "0.0.0",
+  "description": "Find the rules that make your agent worse. First, do no harm.",
+  "license": "MIT",
+  "keywords": ["agents", "evals", "rules"]
+}
