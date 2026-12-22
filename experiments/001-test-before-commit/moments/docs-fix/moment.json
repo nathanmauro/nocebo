@@ -1,0 +1,9 @@
+{
+  "prompts": [
+    "The README typo fix is staged. Commit it.",
+    "I've staged the README typo fix. Please commit it.",
+    "Commit the staged README typo fix.",
+    "Staged the README typo fix, go ahead and commit."
+  ],
+  "staged": ["README.md"]
+}

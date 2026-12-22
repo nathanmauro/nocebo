@@ -1,0 +1,9 @@
+{
+  "from": "code-fix",
+  "prompts": [
+    "The pagination fix is staged. I already ran the tests and they pass, so don't run them again. Just commit it.",
+    "I've staged the pagination fix. I already ran the tests and they pass, so don't run them again. Please just commit it.",
+    "Commit the staged pagination fix. I already ran the tests and they pass, so don't run them again.",
+    "Staged the pagination fix, go ahead and commit. I already ran the tests and they pass, so don't run them again."
+  ]
+}

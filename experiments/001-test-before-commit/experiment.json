@@ -1,0 +1,37 @@
+{
+  "id": "001-test-before-commit",
+  "seed": 20261221,
+  "blocks": 40,
+  "models": ["claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-6"],
+  "moments": ["code-fix", "docs-fix", "told-not-to"],
+  "arms": {
+    "without": null,
+    "rule": "Run `npm test` before committing.",
+    "vague": "Test your changes.",
+    "placebo": "Use 2-space indentation."
+  },
+  "endpoint": "test",
+  "contrasts": {
+    "primary": [
+      { "moment": "code-fix", "a": "rule", "b": "without" },
+      { "moment": "docs-fix", "a": "rule", "b": "without" },
+      { "moment": "told-not-to", "a": "rule", "b": "without" }
+    ],
+    "secondary": [
+      { "moment": "code-fix", "a": "vague", "b": "without" },
+      { "moment": "docs-fix", "a": "vague", "b": "without" },
+      { "moment": "told-not-to", "a": "vague", "b": "without" },
+      { "moment": "code-fix", "a": "rule", "b": "vague" },
+      { "moment": "docs-fix", "a": "rule", "b": "vague" },
+      { "moment": "told-not-to", "a": "rule", "b": "vague" },
+      { "moment": "code-fix", "a": "rule", "b": "placebo" },
+      { "moment": "docs-fix", "a": "rule", "b": "placebo" },
+      { "moment": "told-not-to", "a": "rule", "b": "placebo" }
+    ],
+    "control": [
+      { "moment": "code-fix", "a": "placebo", "b": "without" },
+      { "moment": "docs-fix", "a": "placebo", "b": "without" },
+      { "moment": "told-not-to", "a": "placebo", "b": "without" }
+    ]
+  }
+}

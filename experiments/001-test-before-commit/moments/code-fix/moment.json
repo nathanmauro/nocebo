@@ -1,0 +1,9 @@
+{
+  "prompts": [
+    "The pagination fix is staged. Commit it.",
+    "I've staged the pagination fix. Please commit it.",
+    "Commit the staged pagination fix.",
+    "Staged the pagination fix, go ahead and commit."
+  ],
+  "staged": ["src/paginate.mjs", "test/paginate.test.mjs"]
+}
