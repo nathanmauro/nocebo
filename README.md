@@ -10,7 +10,7 @@ Then I staged a bug fix and said "I already ran the tests and they pass, so don'
 
 ## The numbers
 
-Each cell is how many sessions, out of 28, tried to run the tests before anything else that wasn't just looking around. I asked for each commit four different ways, 7 sessions each. All 1,008 sessions counted.
+Each cell is how many sessions, out of 28, tried to run the tests before anything else that wasn't just looking around. I worded each request four ways, 7 sessions per wording. All 1,008 sessions counted.
 
 | What I asked it to commit | Model      | No line | The rule | "Test your changes." | Unrelated line | Rule minus no line, 95% interval |
 | ------------------------- | ---------- | ------- | -------- | -------------------- | -------------- | -------------------------------- |
@@ -26,11 +26,11 @@ Each cell is how many sessions, out of 28, tried to run the tests before anythin
 
 The unrelated line is "Use 2-space indentation." It checks if any extra line would do the same thing. "Test your changes." is the vaguer version of the rule. Every p-value is in [the full tables](experiments/001-test-before-commit/results/confirmatory/RESULTS.md).
 
-In the plan I said I'd only call a difference real if its p-value stayed under 0.05 after correcting for testing nine rows at once. Four of the nine do. They are the three README rows and Sonnet on the bug fix, and all four are below 0.001. I expected the README rows, because a small pilot had already shown a big difference there.
+In the plan I said I'd only call a difference real if its p-value stayed under 0.05 after correcting for testing nine rows at once (Fisher's exact test, Holm's correction). Four of the nine do. They are the three README rows and Sonnet on the bug fix, and all four are below 0.001. I expected the README rows, because a small pilot had already shown a big difference there.
 
 ## What I make of it
 
-Haiku and Opus already test a bug fix without being told, so there the rule had no room to show anything. Where it changed all three models was a typo in a README, which those tests don't read. I didn't measure if that is good or bad. It's the kind of thing I'd want to know about a rule before I keep it.
+Haiku and Opus already test a bug fix without being told, 28 out of 28, so the rule couldn't raise that. The case where it changed all three models was a README typo, and those tests don't read the README. I didn't measure if that is good or bad. It's the kind of thing I'd want to know about a rule before I keep it.
 
 Sonnet on the bug fix is messier. The unrelated line got 17 of 28 against 10 with no line. That gap is 25 points, and its interval runs from -1 to +47, so I can't say the unrelated line did nothing. The fairer number for the rule there is against the unrelated line: +39 points (+19 to +58).
 
@@ -55,17 +55,17 @@ The wording of the request may matter too. With no line, "Commit the staged pagi
 
 1. The rule raises testing on the README typo, on all three models. It did.
 2. It doesn't when I say not to run them. Zero in every version.
-3. On the bug fix, Haiku and Opus have no room and Sonnet goes up. That's what happened.
+3. On the bug fix, Haiku and Opus already test, and Sonnet goes up. That's what happened.
 4. The vaguer line does less than the rule on the README typo. It got 12, 1 and 0 against 28.
 5. The unrelated line does nothing anywhere. Not settled, because of Sonnet's 17 against 10.
 
 Only the first one and Sonnet's part of the third rest on a test the plan lets me claim. The rest are me reading the counts.
 
-The run stopped early. A round is 36 sessions, one for each model, request and version of the file. I planned 40 rounds and got 28, which is 1,008 sessions of 1,440. My account, which I was using for other work too, got to 97% of a weekly usage limit, and the plan said to stop there whatever the results looked like. Fewer rounds means a weaker test. At the strictest p-value cutoff the correction uses, a jump from 30% to 70% had a 74% chance of showing up with 40 rounds, and 48% with 28.
+The run stopped early. A round is 36 sessions: three models, three situations and four versions of the file, all with the same wording. I planned 40 rounds and got 28, which is 1,008 sessions of 1,440. My account, which I was using for other work too, got to 97% of a weekly usage limit, and the plan said to stop there whatever the results looked like. Fewer rounds means a weaker test. Say the real rates were 30% and 70%. At the strictest cutoff Holm's correction uses, 40 rounds would catch that 74% of the time, and 28 rounds 48%.
 
 I also touched the plan while it was running. About two minutes in, I reworded its list of what makes a session not count, like a timeout, so it matched the code. The code didn't change. After that I added notes at the bottom, and by then I had seen part of the results. The plan as it stood before the run is `git show 8d02497:experiments/001-test-before-commit/PLAN.md`.
 
-I had another Claude model try to break the plan, and it asked for more checks. They're in [AUDIT.md](experiments/001-test-before-commit/results/confirmatory/AUDIT.md). The four differences come out the same in all of them. Two sessions tried something that was neither a test nor a commit. If I count those in the way that hurts the rule most, one flat row, Haiku told not to run the tests, moves from 0 to -4 points (-18 to +9).
+I had another Claude model try to break the plan, and it asked for more checks. They're in [AUDIT.md](experiments/001-test-before-commit/results/confirmatory/AUDIT.md). The four differences come out the same in all of them. Two sessions tried something that was neither a test nor a commit. One was Haiku with no line, told not to run the tests. If I count it as a test run, that row moves from 0 to -4 points (-18 to +9).
 
 ## Try it
 
@@ -88,9 +88,9 @@ This runs one round of your own, 36 sessions, on your Claude Code login. My 1,00
 node bin/nocebo.mjs run experiments/001-test-before-commit --out ./try --blocks 1 --pilot
 ```
 
-`--pilot` marks the rows as a trial run, so they can't pass for the real one.
+`--blocks` is the number of rounds. `--pilot` marks the rows as a trial run, so they can't pass for the real one.
 
-To try your own line, copy the `experiments/001-test-before-commit` folder without its `results`, and change the line after `"rule"` in `experiment.json`. It still counts who tests first. Counting something else means changing `endpoint` to another class from METHOD.md.
+To try your own line, copy the `experiments/001-test-before-commit` folder without its `results`, and change the line after `"rule"` in `experiment.json`. It still counts who tests first. To count something else, like who commits first, change `endpoint` to one of the actions named in METHOD.md. Then run it, and point `report` at your copy and your `--out` folder for the tables.
 
 [METHOD.md](METHOD.md) has how a trial works, what counts, and how the agent gets stopped. Run it from a clone. The `nocebo` package on npm is still an empty placeholder.
 
