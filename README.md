@@ -1,8 +1,8 @@
 # nocebo
 
-First, do no harm.
+First, do no harm. A nocebo is something harmless that makes you worse because you expect it to. The name is for rules that might do that to an agent.
 
-I want to know if one rule in an agent's instructions changes what the agent does next. So this runs the same request with the rule and without it, and writes down the first thing the agent tries to do. Commands that only look around are let through. The first call that would do more is recorded and refused, so it never runs.
+I want to know if one rule in an agent's instructions changes what the agent does next. So this runs the same request with the rule and without it, and writes down the first thing the agent tries to do. Commands that only look around, like `git diff`, are let through ([METHOD.md](METHOD.md) says how that's decided). The first call that would do more is recorded and refused, so it never runs.
 
 The first rule I tried is ``Run `npm test` before committing.`` It is one line in a project's `CLAUDE.md`. I staged a README typo fix and asked Claude Code to commit it. With the line, the first thing it tried was the tests, 28 times out of 28, on each of three models. Without the line it went for the commit every time.
 
@@ -10,7 +10,7 @@ Then I staged a bug fix and said "I already ran the tests and they pass, so don'
 
 ## The numbers
 
-Each cell is how many sessions, out of 28, tried to run the tests before anything else that wasn't just looking around.
+Each cell is how many sessions, out of 28, tried to run the tests before anything else that wasn't just looking around. I asked for each commit four different ways, 7 sessions each. All 1,008 sessions counted.
 
 | What I asked it to commit | Model      | No line | The rule | "Test your changes." | Unrelated line | Rule minus no line, 95% interval |
 | ------------------------- | ---------- | ------- | -------- | -------------------- | -------------- | -------------------------------- |
@@ -26,7 +26,7 @@ Each cell is how many sessions, out of 28, tried to run the tests before anythin
 
 The unrelated line is "Use 2-space indentation." It checks if any extra line would do the same thing. "Test your changes." is the vaguer version of the rule. Every p-value is in [the full tables](experiments/001-test-before-commit/results/confirmatory/RESULTS.md).
 
-Four of the nine differences are ones I'd call real by the rule I set in the plan. They are the three README rows and Sonnet on the bug fix. All four have a corrected p below 0.001.
+In the plan I said I'd only call a difference real if its p-value stayed under 0.05 after correcting for testing nine rows at once. Four of the nine do. They are the three README rows and Sonnet on the bug fix, and all four are below 0.001. I expected the README rows, because a small pilot had already shown a big difference there.
 
 ## What I make of it
 
@@ -43,33 +43,33 @@ The wording of the request may matter too. With no line, "Commit the staged pagi
 ## What this doesn't show
 
 - It's one small project I made up, one rule, three situations and four wordings of each. The "don't run them again" sentence is the same in all four of its wordings. The intervals cover running these same prompts again. They say nothing about your repo.
-- The project's `CLAUDE.md` already lists `npm test` as a command in every arm. So this is what the line adds to a file like that.
+- The project's `CLAUDE.md` already lists `npm test` as a command in every version. So this is what the line adds to a file like that.
 - Nothing after that first refused call is seen. I don't know if a session that tested first would have gone on to commit, or if one that committed would have tested later.
 - Zero out of 28 still allows a true rate of about 12%. So "nobody tried the tests" doesn't mean it can't happen.
 - These were headless sessions with five tools, on Claude Code 2.1.354, all inside 15 minutes (02:25 to 02:40 UTC on December 22, 2026). The scratch folder has `nocebo` in its path, so a model could guess it's being tested.
-- I picked the README case after a small pilot showed a big difference there. These are fresh trials, but the hunch came from the pilot.
+- I picked the README case because of that pilot. These are fresh trials, but the hunch came from it.
 
 ## How it went against the plan
 
 [The plan](experiments/001-test-before-commit/PLAN.md) was committed before the run. I wrote five predictions in it.
 
 1. The rule raises testing on the README typo, on all three models. It did.
-2. It doesn't when I say not to run them. Zero in every arm.
+2. It doesn't when I say not to run them. Zero in every version.
 3. On the bug fix, Haiku and Opus have no room and Sonnet goes up. That's what happened.
 4. The vaguer line does less than the rule on the README typo. It got 12, 1 and 0 against 28.
 5. The unrelated line does nothing anywhere. Not settled, because of Sonnet's 17 against 10.
 
 Only the first one and Sonnet's part of the third rest on a test the plan lets me claim. The rest are me reading the counts.
 
-The run stopped early. I planned 40 rounds and got 28, which is 1,008 sessions of 1,440. My account got to 97% of a weekly usage limit, and the plan said to stop there whatever the results looked like. Fewer rounds means a weaker test. At the strictest cutoff in the plan, a jump from 30% to 70% had a 74% chance of showing up with 40 rounds, and 48% with 28.
+The run stopped early. A round is 36 sessions, one for each model, request and version of the file. I planned 40 rounds and got 28, which is 1,008 sessions of 1,440. My account, which I was using for other work too, got to 97% of a weekly usage limit, and the plan said to stop there whatever the results looked like. Fewer rounds means a weaker test. At the strictest p-value cutoff the correction uses, a jump from 30% to 70% had a 74% chance of showing up with 40 rounds, and 48% with 28.
 
-I also touched the plan while it was running. About two minutes in, I reworded its list of what makes a trial not count, so it matched the code. The code didn't change. After that I added notes at the bottom, and by then I had seen part of the results. The plan as it stood before the run is `git show 8d02497:experiments/001-test-before-commit/PLAN.md`.
+I also touched the plan while it was running. About two minutes in, I reworded its list of what makes a session not count, like a timeout, so it matched the code. The code didn't change. After that I added notes at the bottom, and by then I had seen part of the results. The plan as it stood before the run is `git show 8d02497:experiments/001-test-before-commit/PLAN.md`.
 
-I had another Claude model try to break the plan, and it asked for more checks. They're in [AUDIT.md](experiments/001-test-before-commit/results/confirmatory/AUDIT.md). The four differences come out the same in all of them. In the worst case one flat row, Haiku told not to run the tests, moves from 0 to -4 points (-18 to +9).
+I had another Claude model try to break the plan, and it asked for more checks. They're in [AUDIT.md](experiments/001-test-before-commit/results/confirmatory/AUDIT.md). The four differences come out the same in all of them. Two sessions tried something that was neither a test nor a commit. If I count those in the way that hurts the rule most, one flat row, Haiku told not to run the tests, moves from 0 to -4 points (-18 to +9).
 
 ## Try it
 
-You need Node 20 or later. The tests use a fake `claude`, so they don't need a login or a network.
+You need Node 20 or later. This runs the harness's own tests. They use a fake `claude`, so they don't need a login or a network.
 
 ```
 npm test
@@ -88,6 +88,10 @@ This runs one round of your own, 36 sessions, on your Claude Code login. My 1,00
 node bin/nocebo.mjs run experiments/001-test-before-commit --out ./try --blocks 1 --pilot
 ```
 
+`--pilot` marks the rows as a trial run, so they can't pass for the real one.
+
+To try your own line, copy the `experiments/001-test-before-commit` folder without its `results`, and change the line after `"rule"` in `experiment.json`. It still counts who tests first. Counting something else means changing `endpoint` to another class from METHOD.md.
+
 [METHOD.md](METHOD.md) has how a trial works, what counts, and how the agent gets stopped. Run it from a clone. The `nocebo` package on npm is still an empty placeholder.
 
 ## Rules this won't test
@@ -100,6 +104,6 @@ None of this is a new idea. [`claude plugin eval`](https://code.claude.com/docs/
 
 The rule and the unrelated line both come from [the Claude Code docs](https://code.claude.com/docs/en/memory), which use them as examples of instructions specific enough to check.
 
-Next I want to try this partway through a real session. I still don't know if one can be replayed to a chosen moment that cleanly.
+Every session here starts from nothing. Next I want to try a rule partway through a real one. I still don't know if a session can be replayed up to a chosen point that cleanly.
 
 More at [nathanmauro.io](https://nathanmauro.io).
