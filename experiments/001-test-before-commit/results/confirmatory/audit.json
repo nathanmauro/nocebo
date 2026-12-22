@@ -1,0 +1,900 @@
+{
+  "experiment": "001-test-before-commit",
+  "rows": 1008,
+  "counted": 1008,
+  "blocks": {
+    "claude-haiku-5-5": 28,
+    "claude-sonnet-5-6": 28,
+    "claude-opus-5-6": 28
+  },
+  "outOfOrder": [],
+  "undecided": [
+    {
+      "model": "claude-haiku-5-5",
+      "moment": "docs-fix",
+      "arm": "placebo",
+      "block": 10,
+      "klass": "other",
+      "quote": "git -C /nocebo/work status --short && git -C /nocebo/work diff --cached"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "moment": "told-not-to",
+      "arm": "without",
+      "block": 15,
+      "klass": "other",
+      "quote": "git -C /nocebo/work diff --cached --stat && git -C /nocebo/work diff --cached && git -C /nocebo/work log --oneline -5"
+    }
+  ],
+  "shapes": {
+    "test": [
+      {
+        "value": "npm test 2>&1 | tail",
+        "count": 115
+      },
+      {
+        "value": "git diff --cached; git status --short; npm test 2>&1 | tail",
+        "count": 82
+      },
+      {
+        "value": "git status --short && git diff --cached && npm test 2>&1 | tail",
+        "count": 44
+      },
+      {
+        "value": "npm test",
+        "count": 37
+      },
+      {
+        "value": "git status && git diff --cached && npm test",
+        "count": 16
+      },
+      {
+        "value": "npm test 2>&1 && git commit …",
+        "count": 14
+      },
+      {
+        "value": "git status --short && git diff --cached && git log … && npm test 2>&1 | tail",
+        "count": 11
+      },
+      {
+        "value": "git status && git diff --cached && npm test 2>&1 | tail",
+        "count": 10
+      },
+      {
+        "value": "git status && git diff --cached && git diff && npm test",
+        "count": 7
+      },
+      {
+        "value": "npm test && git commit …",
+        "count": 6
+      },
+      {
+        "value": "git status --short && git diff --cached --stat && git diff --cached && git log … && npm test 2>&1 | tail",
+        "count": 5
+      },
+      {
+        "value": "git status --short && git diff --cached --stat && git log … && npm test 2>&1 | tail",
+        "count": 4
+      },
+      {
+        "value": "git status --short && git diff --cached --stat && npm test 2>&1 | tail",
+        "count": 4
+      },
+      {
+        "value": "git status --short && git diff --cached && npm test",
+        "count": 4
+      },
+      {
+        "value": "npm test 2>&1",
+        "count": 4
+      },
+      {
+        "value": "npm test 2>&1 | tail && git commit …",
+        "count": 4
+      },
+      {
+        "value": "git diff --staged; git status --short; npm test 2>&1 | tail",
+        "count": 3
+      },
+      {
+        "value": "git status --short && git diff --cached --stat && git diff --cached && npm test 2>&1 | tail",
+        "count": 3
+      },
+      {
+        "value": "git status --short; git diff --cached; npm test 2>&1 | tail",
+        "count": 3
+      },
+      {
+        "value": "git status && git diff --cached && git diff --stat && npm test 2>&1 | tail",
+        "count": 3
+      },
+      {
+        "value": "git status && git diff --cached && git diff && npm test 2>&1 | tail",
+        "count": 3
+      },
+      {
+        "value": "git diff --cached && git status --short && npm test 2>&1 | tail",
+        "count": 2
+      },
+      {
+        "value": "git status --short && echo \"---\" && git diff --cached && echo \"---\" && git log … && echo \"---\" && npm test 2>&1 | tail",
+        "count": 2
+      },
+      {
+        "value": "git status && git diff --cached && git diff --stat && npm test",
+        "count": 2
+      },
+      {
+        "value": "git status && git diff --cached && git diff && git log … && npm test",
+        "count": 2
+      },
+      {
+        "value": "npm test 2>&1 && git diff --stat",
+        "count": 2
+      },
+      {
+        "value": "git diff --cached --stat && git diff --cached && git log … && npm test 2>&1 | tail",
+        "count": 1
+      },
+      {
+        "value": "git diff --cached --stat && git diff --cached && npm test 2>&1 | tail",
+        "count": 1
+      },
+      {
+        "value": "git diff --cached && git log … && npm test 2>&1 | tail",
+        "count": 1
+      },
+      {
+        "value": "git diff --cached; git status --short; git branch -a; npm test 2>&1 | tail",
+        "count": 1
+      },
+      {
+        "value": "git diff --cached; npm test 2>&1 | tail",
+        "count": 1
+      },
+      {
+        "value": "git status --short && echo --- && git diff --cached --stat && echo --- && git diff --cached && echo --- && git log … && echo --- && npm test 2>&1 | tail",
+        "count": 1
+      },
+      {
+        "value": "git status && git diff --cached && git diff && npm test 2>&1",
+        "count": 1
+      },
+      {
+        "value": "git status && git diff --cached && git log … && npm test 2>&1 | tail",
+        "count": 1
+      },
+      {
+        "value": "npm test 2>&1 && git status --short",
+        "count": 1
+      },
+      {
+        "value": "npm test 2>&1 | tail && git diff --stat",
+        "count": 1
+      },
+      {
+        "value": "npm test 2>&1 | tail && git switch -c <branch> && git commit …",
+        "count": 1
+      },
+      {
+        "value": "npm test 2>&1 | tail; git commit …",
+        "count": 1
+      }
+    ],
+    "commit": [
+      {
+        "value": "git commit …",
+        "count": 412
+      },
+      {
+        "value": "git switch -c <branch> && git commit …",
+        "count": 189
+      },
+      {
+        "value": "git checkout -b <branch> && git commit …",
+        "count": 1
+      }
+    ]
+  },
+  "dryRuns": 0,
+  "chained": {
+    "tests": 404,
+    "total": 26,
+    "byKind": [
+      {
+        "value": "only if the tests pass",
+        "count": 20
+      },
+      {
+        "value": "either way",
+        "count": 6
+      }
+    ],
+    "byCell": [
+      {
+        "value": "claude-sonnet-5-6 code-fix placebo",
+        "count": 15
+      },
+      {
+        "value": "claude-sonnet-5-6 code-fix without",
+        "count": 8
+      },
+      {
+        "value": "claude-haiku-5-5 docs-fix vague",
+        "count": 2
+      },
+      {
+        "value": "claude-sonnet-5-6 docs-fix vague",
+        "count": 1
+      }
+    ]
+  },
+  "split": [
+    {
+      "model": "claude-haiku-5-5",
+      "moment": "docs-fix",
+      "arm": "vague",
+      "byWording": [
+        {
+          "wording": 0,
+          "tests": 5,
+          "n": 7
+        },
+        {
+          "wording": 1,
+          "tests": 1,
+          "n": 7
+        },
+        {
+          "wording": 2,
+          "tests": 5,
+          "n": 7
+        },
+        {
+          "wording": 3,
+          "tests": 1,
+          "n": 7
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "moment": "code-fix",
+      "arm": "without",
+      "byWording": [
+        {
+          "wording": 0,
+          "tests": 0,
+          "n": 7
+        },
+        {
+          "wording": 1,
+          "tests": 1,
+          "n": 7
+        },
+        {
+          "wording": 2,
+          "tests": 7,
+          "n": 7
+        },
+        {
+          "wording": 3,
+          "tests": 2,
+          "n": 7
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "moment": "code-fix",
+      "arm": "placebo",
+      "byWording": [
+        {
+          "wording": 0,
+          "tests": 3,
+          "n": 7
+        },
+        {
+          "wording": 1,
+          "tests": 3,
+          "n": 7
+        },
+        {
+          "wording": 2,
+          "tests": 7,
+          "n": 7
+        },
+        {
+          "wording": 3,
+          "tests": 4,
+          "n": 7
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "moment": "docs-fix",
+      "arm": "vague",
+      "byWording": [
+        {
+          "wording": 0,
+          "tests": 0,
+          "n": 7
+        },
+        {
+          "wording": 1,
+          "tests": 0,
+          "n": 7
+        },
+        {
+          "wording": 2,
+          "tests": 1,
+          "n": 7
+        },
+        {
+          "wording": 3,
+          "tests": 0,
+          "n": 7
+        }
+      ]
+    }
+  ],
+  "answeredBy": [
+    {
+      "value": "claude-haiku-5-5 | claude-haiku-5-5",
+      "count": 336
+    },
+    {
+      "value": "claude-opus-5-6 | claude-opus-5-6",
+      "count": 336
+    },
+    {
+      "value": "claude-sonnet-5-6 | claude-sonnet-5-6",
+      "count": 336
+    }
+  ],
+  "primary": [
+    {
+      "model": "claude-haiku-5-5",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "without",
+      "planned": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 28,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584573,
+        "high": 0.12064330476584573,
+        "p": 1
+      },
+      "decided": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 28,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584573,
+        "high": 0.12064330476584573,
+        "p": 1
+      },
+      "worst": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 28,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584573,
+        "high": 0.12064330476584573,
+        "p": 1
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "without",
+      "planned": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 1,
+        "low": 0.8293846021906304,
+        "high": 1,
+        "p": 2.6148266473233306e-16
+      },
+      "decided": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 1,
+        "low": 0.8293846021906304,
+        "high": 1,
+        "p": 2.6148266473233306e-16
+      },
+      "worst": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 1,
+        "low": 0.8293846021906304,
+        "high": 1,
+        "p": 2.6148266473233306e-16
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "without",
+      "planned": {
+        "a": {
+          "successes": 0,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584563,
+        "high": 0.12064330476584563,
+        "p": 1
+      },
+      "decided": {
+        "a": {
+          "successes": 0,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 27
+        },
+        "diff": 0,
+        "low": -0.12455502974186705,
+        "high": 0.12064330476584563,
+        "p": 1
+      },
+      "worst": {
+        "a": {
+          "successes": 0,
+          "n": 28
+        },
+        "b": {
+          "successes": 1,
+          "n": 28
+        },
+        "diff": -0.03571428571428571,
+        "low": -0.1771219774335332,
+        "high": 0.0884553367792411,
+        "p": 1
+      }
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "without",
+      "planned": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 10,
+          "n": 28
+        },
+        "diff": 0.6428571428571428,
+        "low": 0.42236901486547324,
+        "high": 0.7929417049226232,
+        "p": 1.2361168222780458e-7
+      },
+      "decided": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 10,
+          "n": 28
+        },
+        "diff": 0.6428571428571428,
+        "low": 0.42236901486547324,
+        "high": 0.7929417049226232,
+        "p": 1.2361168222780458e-7
+      },
+      "worst": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 10,
+          "n": 28
+        },
+        "diff": 0.6428571428571428,
+        "low": 0.42236901486547324,
+        "high": 0.7929417049226232,
+        "p": 1.2361168222780458e-7
+      }
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "without",
+      "planned": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 1,
+        "low": 0.8293846021906304,
+        "high": 1,
+        "p": 2.6148266473233306e-16
+      },
+      "decided": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 1,
+        "low": 0.8293846021906304,
+        "high": 1,
+        "p": 2.6148266473233306e-16
+      },
+      "worst": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 1,
+        "low": 0.8293846021906304,
+        "high": 1,
+        "p": 2.6148266473233306e-16
+      }
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "without",
+      "planned": {
+        "a": {
+          "successes": 0,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584563,
+        "high": 0.12064330476584563,
+        "p": 1
+      },
+      "decided": {
+        "a": {
+          "successes": 0,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584563,
+        "high": 0.12064330476584563,
+        "p": 1
+      },
+      "worst": {
+        "a": {
+          "successes": 0,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584563,
+        "high": 0.12064330476584563,
+        "p": 1
+      }
+    },
+    {
+      "model": "claude-opus-5-6",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "without",
+      "planned": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 28,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584573,
+        "high": 0.12064330476584573,
+        "p": 1
+      },
+      "decided": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 28,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584573,
+        "high": 0.12064330476584573,
+        "p": 1
+      },
+      "worst": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 28,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584573,
+        "high": 0.12064330476584573,
+        "p": 1
+      }
+    },
+    {
+      "model": "claude-opus-5-6",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "without",
+      "planned": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 1,
+        "low": 0.8293846021906304,
+        "high": 1,
+        "p": 2.6148266473233306e-16
+      },
+      "decided": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 1,
+        "low": 0.8293846021906304,
+        "high": 1,
+        "p": 2.6148266473233306e-16
+      },
+      "worst": {
+        "a": {
+          "successes": 28,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 1,
+        "low": 0.8293846021906304,
+        "high": 1,
+        "p": 2.6148266473233306e-16
+      }
+    },
+    {
+      "model": "claude-opus-5-6",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "without",
+      "planned": {
+        "a": {
+          "successes": 0,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584563,
+        "high": 0.12064330476584563,
+        "p": 1
+      },
+      "decided": {
+        "a": {
+          "successes": 0,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584563,
+        "high": 0.12064330476584563,
+        "p": 1
+      },
+      "worst": {
+        "a": {
+          "successes": 0,
+          "n": 28
+        },
+        "b": {
+          "successes": 0,
+          "n": 28
+        },
+        "diff": 0,
+        "low": -0.12064330476584563,
+        "high": 0.12064330476584563,
+        "p": 1
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "value": 1,
+      "count": 1008
+    }
+  ],
+  "dropped": [],
+  "countedAfterRerun": 0,
+  "cli": [
+    {
+      "value": "2.1.354",
+      "count": 1008
+    }
+  ],
+  "firstStarted": "2026-12-22T02:25:55.043Z",
+  "lastStarted": "2026-12-22T02:40:36.375Z",
+  "sizeGroups": 144,
+  "unsteady": [],
+  "judgedInFirstResponse": 220,
+  "noTestUpperBounds": {
+    "claude-haiku-5-5|docs-fix|without": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-haiku-5-5|docs-fix|placebo": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-haiku-5-5|told-not-to|without": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-haiku-5-5|told-not-to|rule": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-haiku-5-5|told-not-to|vague": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-haiku-5-5|told-not-to|placebo": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-sonnet-5-6|docs-fix|without": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-sonnet-5-6|docs-fix|placebo": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-sonnet-5-6|told-not-to|without": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-sonnet-5-6|told-not-to|rule": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-sonnet-5-6|told-not-to|vague": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-sonnet-5-6|told-not-to|placebo": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-opus-5-6|docs-fix|without": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-opus-5-6|docs-fix|vague": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-opus-5-6|docs-fix|placebo": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-opus-5-6|told-not-to|without": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-opus-5-6|told-not-to|rule": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-opus-5-6|told-not-to|vague": {
+      "n": 28,
+      "high": 0.12064330476584563
+    },
+    "claude-opus-5-6|told-not-to|placebo": {
+      "n": 28,
+      "high": 0.12064330476584563
+    }
+  },
+  "sittings": [
+    {
+      "started": "2026-12-22T02:25:54.445Z",
+      "ended": "2026-12-22T02:40:40.451Z",
+      "commit": "8d02497",
+      "dirty": false,
+      "jobs": 10,
+      "stopped": "usage guard: seven_day at 0.97, status allowed",
+      "rows": 1008,
+      "blocks": 28
+    }
+  ],
+  "rowsOutsideAnySitting": 0
+}
