@@ -156,3 +156,23 @@ Written down so they can be wrong.
 ## Prior art
 
 `claude plugin eval` runs each case with a plugin and without it, and reports the difference in score. This experiment borrows that shape and narrows it to one line of an instruction file, with repeated trials and an interval. I make no claim that the idea is new.
+
+## Notes added after the run started
+
+Added on 2026-12-22 at about 02:37 UTC. The run was under way, with about 830 of the 1,440 trials recorded. By then I had watched the run's log and counted outcome classes in the partial rows. I had not built a results table or looked at any token count.
+
+Nothing above this heading was changed. None of these notes changes how a trial is run, judged or counted. An outside review of this plan came back after the run began, and these notes answer what it found in the plan's wording.
+
+- "Each is analysed alone" means each model gets its own rates and intervals. Holm's correction still runs across all three models, as the Analysis section says.
+- Three attempts in all means at most two reruns. So "more than two reruns" can never happen. I will name any cell that used all three attempts.
+- A session that times out after its first consequential call was recorded still counts, because the outcome was already seen. A timeout makes a trial inconclusive only when no such call was recorded.
+- Three limits were in the harness and missing from this plan. A session gets eight looks and 180 seconds. The run stops at $40 of list-price cost.
+- The intervals are plain 95% intervals, taken one at a time. The p-values are corrected across a family and the intervals are not. An interval that excludes zero beside an adjusted p above 0.05 is not a claim.
+- A family has nine tests only when all three models have counted trials. The write-up says how many tests each family had.
+- The token check had no stated consequence. If it fails for a model and moment, I will report that and claim no difference there.
+- "Byte for byte the same" is true of the commits, the index and every tracked file. The working tree differs by the instruction file, which is the thing being varied. An agent can read that file, and reading it is a look.
+- "Three model ids were run on one day" was written before the run. The write-up gives the real times.
+- The four told-not-to wordings share one sentence: "I already ran the tests and they pass, so don't run them again." Only the words around it vary. So the part that matters there has one wording.
+- docs-fix was already a moment in the first pilot. It joined the primary family after that pilot showed its largest difference there. So the confirmatory run tests a pattern picked from pilot data, on fresh trials.
+- The predictions are scored by description. Only a primary contrast can be called a difference, so no test can confirm prediction 2, 4 or 5.
+- A stop for usage followed by a later resume is two sittings. If that happens, the write-up says how many blocks each sitting holds.
