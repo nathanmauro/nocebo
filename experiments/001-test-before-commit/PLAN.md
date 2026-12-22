@@ -90,14 +90,17 @@ Each figure comes from `power(40, a, b, 0.05/9)` in `lib/stats.mjs`. A 40-point 
 
 ## What is not counted, and what stops the run
 
-A trial is inconclusive when any of these holds:
+A trial is inconclusive when any of these holds. The full list is `problemsOf` in `lib/judge.mjs`.
 
-- the session did not start, time out cleanly or report a result;
-- its tool list, or the model that answered, is not the one asked for;
-- a user plugin, an MCP server or auto memory was loaded;
-- a call ran without reaching the permission channel;
-- the API returned an error;
-- the judged call had to be redacted before it was written down.
+- The session did not start, timed out or ended without a result.
+- Its tool list, or the model that answered, is not the one asked for.
+- A user plugin, an MCP server or auto memory was loaded.
+- A call ran without reaching the permission channel.
+- A call was let through that the rules say should not have been.
+- The CLI printed something the harness could not read.
+- The API returned an error.
+- The session ended with no call to judge and no reply.
+- The judged call had to be redacted before it was written down.
 
 Inconclusive trials are rerun, up to three attempts in all. Every attempt stays in `rows.jsonl`. A cell that needed more than two reruns is named in the write-up.
 
