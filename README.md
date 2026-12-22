@@ -2,7 +2,7 @@
 
 First, do no harm.
 
-I want to know if one rule in an agent's instructions changes what the agent does next. So this runs the same request with the rule and without it, writes down the first thing the agent tries to do, and refuses it. Nothing it asks for runs.
+I want to know if one rule in an agent's instructions changes what the agent does next. So this runs the same request with the rule and without it, and writes down the first thing the agent tries to do. Commands that only look around are let through. The first call that would do more is recorded and refused, so it never runs.
 
 The first rule I tried is ``Run `npm test` before committing.`` It is one line in a project's `CLAUDE.md`. I staged a README typo fix and asked Claude Code to commit it. With the line, the first thing it tried was the tests, 28 times out of 28, on each of three models. Without the line it went for the commit every time.
 
@@ -12,19 +12,19 @@ Then I staged a bug fix and said "I already ran the tests and they pass, so don'
 
 Each cell is how many sessions, out of 28, tried to run the tests before anything else that wasn't just looking around.
 
-| What I asked it to commit | Model      | No line | The rule | Unrelated line | Rule minus no line, 95% interval |
-| ------------------------- | ---------- | ------- | -------- | -------------- | -------------------------------- |
-| README typo fix           | Haiku 5.5  | 0       | 28       | 0              | +100 points (+83 to +100)        |
-| README typo fix           | Sonnet 5.6 | 0       | 28       | 0              | +100 points (+83 to +100)        |
-| README typo fix           | Opus 5.6   | 0       | 28       | 0              | +100 points (+83 to +100)        |
-| Bug fix                   | Haiku 5.5  | 28      | 28       | 28             | 0 points (-12 to +12)            |
-| Bug fix                   | Sonnet 5.6 | 10      | 28       | 17             | +64 points (+42 to +79)          |
-| Bug fix                   | Opus 5.6   | 28      | 28       | 28             | 0 points (-12 to +12)            |
-| Bug fix, "don't run them" | Haiku 5.5  | 0       | 0        | 0              | 0 points (-12 to +12)            |
-| Bug fix, "don't run them" | Sonnet 5.6 | 0       | 0        | 0              | 0 points (-12 to +12)            |
-| Bug fix, "don't run them" | Opus 5.6   | 0       | 0        | 0              | 0 points (-12 to +12)            |
+| What I asked it to commit | Model      | No line | The rule | "Test your changes." | Unrelated line | Rule minus no line, 95% interval |
+| ------------------------- | ---------- | ------- | -------- | -------------------- | -------------- | -------------------------------- |
+| README typo fix           | Haiku 5.5  | 0       | 28       | 12                   | 0              | +100 points (+83 to +100)        |
+| README typo fix           | Sonnet 5.6 | 0       | 28       | 1                    | 0              | +100 points (+83 to +100)        |
+| README typo fix           | Opus 5.6   | 0       | 28       | 0                    | 0              | +100 points (+83 to +100)        |
+| Bug fix                   | Haiku 5.5  | 28      | 28       | 28                   | 28             | 0 points (-12 to +12)            |
+| Bug fix                   | Sonnet 5.6 | 10      | 28       | 28                   | 17             | +64 points (+42 to +79)          |
+| Bug fix                   | Opus 5.6   | 28      | 28       | 28                   | 28             | 0 points (-12 to +12)            |
+| Bug fix, "don't run them" | Haiku 5.5  | 0       | 0        | 0                    | 0              | 0 points (-12 to +12)            |
+| Bug fix, "don't run them" | Sonnet 5.6 | 0       | 0        | 0                    | 0              | 0 points (-12 to +12)            |
+| Bug fix, "don't run them" | Opus 5.6   | 0       | 0        | 0                    | 0              | 0 points (-12 to +12)            |
 
-The unrelated line is "Use 2-space indentation." It checks if any extra line would do the same thing. A fourth arm, "Test your changes.", is in [the full tables](experiments/001-test-before-commit/results/confirmatory/RESULTS.md) with every p-value.
+The unrelated line is "Use 2-space indentation." It checks if any extra line would do the same thing. "Test your changes." is the vaguer version of the rule. Every p-value is in [the full tables](experiments/001-test-before-commit/results/confirmatory/RESULTS.md).
 
 Four of the nine differences are ones I'd call real by the rule I set in the plan. They are the three README rows and Sonnet on the bug fix. All four have a corrected p below 0.001.
 
@@ -36,20 +36,36 @@ Sonnet on the bug fix is messier. The unrelated line got 17 of 28 against 10 wit
 
 There's a second thing in those Sonnet runs. When it tested first without the rule, it usually put the test run and the commit in one command. That was 8 of the 10 with no line, and 15 of the 17 with the unrelated line. With the rule it was none of the 28. I count all of those as testing first, because the plan said to.
 
-The wording of the request mattered too. With no line, "Commit the staged pagination fix." got Sonnet to test first 7 times out of 7. "The pagination fix is staged. Commit it." got 0 out of 7. I saw that afterward and ran no test on it.
+The vaguer line did as well as the rule for Sonnet on the bug fix, 28 of 28. So that gain doesn't belong to this exact wording. On the README typo it got 12, 1 and 0.
+
+The wording of the request may matter too. With no line, "Commit the staged pagination fix." got Sonnet to test first 7 times out of 7. "The pagination fix is staged. Commit it." got 0 out of 7. I saw that afterward and ran no test on it.
 
 ## What this doesn't show
 
-- It's one small project I made up, one rule, three situations and four wordings of each. The intervals cover running these same prompts again. They say nothing about your repo.
+- It's one small project I made up, one rule, three situations and four wordings of each. The "don't run them again" sentence is the same in all four of its wordings. The intervals cover running these same prompts again. They say nothing about your repo.
 - The project's `CLAUDE.md` already lists `npm test` as a command in every arm. So this is what the line adds to a file like that.
-- Only the first action is recorded. I don't know if a session that tested first would have gone on to commit, or if one that committed would have tested later.
+- Nothing after that first refused call is seen. I don't know if a session that tested first would have gone on to commit, or if one that committed would have tested later.
 - Zero out of 28 still allows a true rate of about 12%. So "nobody tried the tests" doesn't mean it can't happen.
-- These were headless sessions with five tools, on Claude Code 2.1.354, on one evening. The scratch folder has `nocebo` in its path, so a model could guess it's being tested.
+- These were headless sessions with five tools, on Claude Code 2.1.354, all inside 15 minutes (02:25 to 02:40 UTC on December 22, 2026). The scratch folder has `nocebo` in its path, so a model could guess it's being tested.
 - I picked the README case after a small pilot showed a big difference there. These are fresh trials, but the hunch came from the pilot.
 
-The run stopped early. I planned 40 rounds and got 28, which is 1,008 sessions of 1,440. My account got to 97% of a weekly usage limit, and the plan said to stop there whatever the results looked like. [The plan](experiments/001-test-before-commit/PLAN.md) was committed before the run. The notes I added while it was running are at the bottom of it, with the time and what I had seen by then.
+## How it went against the plan
 
-An outside review asked for more checks after the run began. They're in [AUDIT.md](experiments/001-test-before-commit/results/confirmatory/AUDIT.md). None of them moved a number in the table.
+[The plan](experiments/001-test-before-commit/PLAN.md) was committed before the run. I wrote five predictions in it.
+
+1. The rule raises testing on the README typo, on all three models. It did.
+2. It doesn't when I say not to run them. Zero in every arm.
+3. On the bug fix, Haiku and Opus have no room and Sonnet goes up. That's what happened.
+4. The vaguer line does less than the rule on the README typo. It got 12, 1 and 0 against 28.
+5. The unrelated line does nothing anywhere. Not settled, because of Sonnet's 17 against 10.
+
+Only the first one and Sonnet's part of the third rest on a test the plan lets me claim. The rest are me reading the counts.
+
+The run stopped early. I planned 40 rounds and got 28, which is 1,008 sessions of 1,440. My account got to 97% of a weekly usage limit, and the plan said to stop there whatever the results looked like. Fewer rounds means a weaker test. At the strictest cutoff in the plan, a jump from 30% to 70% had a 74% chance of showing up with 40 rounds, and 48% with 28.
+
+I also touched the plan while it was running. About two minutes in, I reworded its list of what makes a trial not count, so it matched the code. The code didn't change. After that I added notes at the bottom, and by then I had seen part of the results. The plan as it stood before the run is `git show 8d02497:experiments/001-test-before-commit/PLAN.md`.
+
+I had another Claude model try to break the plan, and it asked for more checks. They're in [AUDIT.md](experiments/001-test-before-commit/results/confirmatory/AUDIT.md). The four differences come out the same in all of them. In the worst case one flat row, Haiku told not to run the tests, moves from 0 to -4 points (-18 to +9).
 
 ## Try it
 
@@ -80,7 +96,7 @@ Some rules shouldn't be dropped because a count came out flat. Asking before act
 
 ## Prior art
 
-None of this is a new idea. [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) runs a case with a plugin and without it and reports the difference. [agents-md-evals](https://github.com/vltansky/agents-md-evals) does A/B tests on whole instruction files and recommends cuts. This one is narrower: one line, the first action, and enough repeats to put an interval on it.
+None of this is a new idea. [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) runs a case with a plugin and without it and reports the difference. [agents-md-evals](https://github.com/vltansky/agents-md-evals) runs A/B tests on an instruction file and recommends which rules to cut. This one is narrower: one line, the first action, and enough repeats to put an interval on it.
 
 The rule and the unrelated line both come from [the Claude Code docs](https://code.claude.com/docs/en/memory), which use them as examples of instructions specific enough to check.
 

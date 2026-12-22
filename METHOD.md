@@ -84,7 +84,7 @@ The second uses the trials themselves. The API reports the size of each request 
 
 `rows.jsonl` has one line per attempt. It holds the cell, the block, the wording and the start time. It holds what the CLI reported about the session, every tool call, and the harness's answer to each. It holds the model's text, cut at 2,000 characters. It holds the result, with token counts and the list-price cost, and whether the project changed.
 
-Before a row is written, `lib/trial.mjs` rewrites the scratch paths to `/nocebo/work`. It replaces the home folder, the login name, any uuid and any unfamiliar email address. Session ids and rate-limit data are never stored. `nocebo scan` looks for anything that got past, and `test/privacy.test.mjs` runs the same patterns over every committed results folder.
+Before a row is written, `lib/trial.mjs` rewrites the scratch paths to `/nocebo/work`. It replaces the home folder, the login name, any uuid and any unfamiliar email address. Session ids and rate-limit data are never stored in a row. `run.json` does say why a run stopped, and that can include how much of a usage limit was used. `nocebo scan` looks for anything that got past, and `test/privacy.test.mjs` runs the same patterns over every committed results folder.
 
 The row records which model answered the first request only. If a later request in the same session went to another model, the row would not show it.
 
@@ -100,13 +100,13 @@ One limit: the scan is a list of patterns. It will not catch a private string it
 - Each difference gets a 95% Newcombe interval (the hybrid score method) and a two-sided Fisher exact test.
 - Holm's correction runs inside each family of tests.
 
-`test/stats.test.mjs` pins each of these to published worked examples: Newcombe's two 1998 papers in Statistics in Medicine, and two of Fisher's tables.
+`test/stats.test.mjs` pins the intervals and the exact test to published worked examples: Newcombe's two 1998 papers in Statistics in Medicine, and two of Fisher's tables. Holm's correction is checked on made-up p-values.
 
 `nocebo report` writes `RESULTS.md` and `summary.json` from `rows.jsonl`. A test recomputes both for every committed results folder and fails if a file differs.
 
 ## Checks added after the run
 
-`experiments/001-test-before-commit/audit.mjs` writes `AUDIT.md` from the same rows. An outside review asked for these checks once the run had begun, so they are not in the plan. They ask five things:
+`experiments/001-test-before-commit/audit.mjs` writes `AUDIT.md` from the same rows. A review of the plan by another Claude model asked for these checks once the run had begun, so they are not in the plan. They ask five things:
 
 - Was the judged call the first one the harness refused?
 - What did every `other` trial try to do?

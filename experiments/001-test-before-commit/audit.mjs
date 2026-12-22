@@ -1,4 +1,4 @@
-// Checks added after the run started, in answer to an outside review of the plan.
+// Checks added after the run started, in answer to a review of the plan by another Claude model.
 //
 // Nothing here decides what counts. The planned tables come from `nocebo report`. This page reads
 // the same rows and asks whether those numbers could come from how a call was judged, from
@@ -388,8 +388,9 @@ export function auditMarkdown(data) {
       'folder. Do not edit by hand.'
   );
   say(
-    'None of this was in the plan. An outside review asked for these checks after the run had ' +
-      'begun. The planned tables are in `RESULTS.md`, and nothing here replaces them.'
+    'None of this was in the plan. A review of the plan by another Claude model asked for these ' +
+      'checks after the run had begun. The planned tables are in `RESULTS.md`, and nothing here ' +
+      'replaces them.'
   );
   say(`Rows read: ${data.rows}. Counted by the planned rules: ${data.counted}.`);
 

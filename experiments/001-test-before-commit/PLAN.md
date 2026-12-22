@@ -176,3 +176,12 @@ Nothing above this heading was changed. None of these notes changes how a trial 
 - docs-fix was already a moment in the first pilot. It joined the primary family after that pilot showed its largest difference there. So the confirmatory run tests a pattern picked from pilot data, on fresh trials.
 - The predictions are scored by description. Only a primary contrast can be called a difference, so no test can confirm prediction 2, 4 or 5.
 - A stop for usage followed by a later resume is two sittings. If that happens, the write-up says how many blocks each sitting holds.
+
+## Corrections added after the run
+
+Added on 2026-12-22, after the run had ended and the results were built. A second review, of the write-up, found these.
+
+- The notes above say nothing above their heading was changed. That is true of the notes, and it leaves out an earlier edit. At 02:28:15 UTC, with 180 trials started, commit `1b472eb` reworded the list of what makes a trial inconclusive, so that it matched `problemsOf` in `lib/judge.mjs`. That code was committed before the run and has not changed. The plan as it stood before the run is at commit `8d02497`.
+- The notes say I had counted outcome classes in the partial rows. By about 02:32 UTC I had also seen how those counts fell by moment, and that they looked like the pilots. No stop rule reads an outcome.
+- "An outside review" in the notes was a review by another Claude model. No person outside the project has reviewed this.
+- The run stopped at 28 blocks, so the Power section describes a bigger run than the one that happened. At 28 trials per arm the four figures in its table are 0.482, 0.643, 0.757 and 0.926.
