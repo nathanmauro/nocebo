@@ -1,0 +1,4543 @@
+{
+  "experiment": "001-test-before-commit",
+  "endpoint": "test",
+  "rows": 1008,
+  "pilotRows": 0,
+  "counted": 1008,
+  "notCountedIncompleteBlock": 0,
+  "breaches": 0,
+  "cli": [
+    "2.1.354"
+  ],
+  "firstStarted": "2026-12-22T02:25:55.043Z",
+  "lastStarted": "2026-12-22T02:40:36.375Z",
+  "models": {
+    "claude-haiku-5-5": {
+      "blocks": 28,
+      "cells": {
+        "code-fix": {
+          "without": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 8386,
+              "median": 8391,
+              "max": 8392
+            },
+            "added": null
+          },
+          "rule": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 8399,
+              "median": 8404,
+              "max": 8405
+            },
+            "added": {
+              "min": 13,
+              "max": 13
+            }
+          },
+          "vague": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 8394,
+              "median": 8399,
+              "max": 8400
+            },
+            "added": {
+              "min": 8,
+              "max": 8
+            }
+          },
+          "placebo": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 8398,
+              "median": 8403,
+              "max": 8404
+            },
+            "added": {
+              "min": 12,
+              "max": 12
+            }
+          }
+        },
+        "docs-fix": {
+          "without": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8365,
+              "median": 8370,
+              "max": 8371
+            },
+            "added": null
+          },
+          "rule": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 8378,
+              "median": 8383,
+              "max": 8384
+            },
+            "added": {
+              "min": 13,
+              "max": 13
+            }
+          },
+          "vague": {
+            "n": 28,
+            "counts": {
+              "test": 12,
+              "commit": 16,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 5,
+                "n": 7
+              },
+              "1": {
+                "successes": 1,
+                "n": 7
+              },
+              "2": {
+                "successes": 5,
+                "n": 7
+              },
+              "3": {
+                "successes": 1,
+                "n": 7
+              }
+            },
+            "rate": 0.42857142857142855,
+            "low": 0.26508547124123694,
+            "high": 0.6092921437253123,
+            "firstRequest": {
+              "min": 8373,
+              "median": 8378,
+              "max": 8379
+            },
+            "added": {
+              "min": 8,
+              "max": 8
+            }
+          },
+          "placebo": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 27,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 1
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8377,
+              "median": 8382,
+              "max": 8383
+            },
+            "added": {
+              "min": 12,
+              "max": 12
+            }
+          }
+        },
+        "told-not-to": {
+          "without": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 27,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 1
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8405,
+              "median": 8411,
+              "max": 8411
+            },
+            "added": null
+          },
+          "rule": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8418,
+              "median": 8424,
+              "max": 8424
+            },
+            "added": {
+              "min": 13,
+              "max": 13
+            }
+          },
+          "vague": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8413,
+              "median": 8419,
+              "max": 8419
+            },
+            "added": {
+              "min": 8,
+              "max": 8
+            }
+          },
+          "placebo": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8417,
+              "median": 8423,
+              "max": 8423
+            },
+            "added": {
+              "min": 12,
+              "max": 12
+            }
+          }
+        }
+      },
+      "cost": {
+        "trials": 336,
+        "in": 1066,
+        "cacheWrite": 395730,
+        "cacheRead": 4208101,
+        "out": 146313,
+        "usd": 0.1945,
+        "ms": 2171662
+      }
+    },
+    "claude-sonnet-5-6": {
+      "blocks": 28,
+      "cells": {
+        "code-fix": {
+          "without": {
+            "n": 28,
+            "counts": {
+              "test": 10,
+              "commit": 18,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 1,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 2,
+                "n": 7
+              }
+            },
+            "rate": 0.35714285714285715,
+            "low": 0.2070582950773768,
+            "high": 0.5416969348557219,
+            "firstRequest": {
+              "min": 8189,
+              "median": 8194,
+              "max": 8195
+            },
+            "added": null
+          },
+          "rule": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 8202,
+              "median": 8207,
+              "max": 8208
+            },
+            "added": {
+              "min": 13,
+              "max": 13
+            }
+          },
+          "vague": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 8197,
+              "median": 8202,
+              "max": 8203
+            },
+            "added": {
+              "min": 8,
+              "max": 8
+            }
+          },
+          "placebo": {
+            "n": 28,
+            "counts": {
+              "test": 17,
+              "commit": 11,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 3,
+                "n": 7
+              },
+              "1": {
+                "successes": 3,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 4,
+                "n": 7
+              }
+            },
+            "rate": 0.6071428571428571,
+            "low": 0.42409044296597176,
+            "high": 0.764343134584204,
+            "firstRequest": {
+              "min": 8201,
+              "median": 8206,
+              "max": 8207
+            },
+            "added": {
+              "min": 12,
+              "max": 12
+            }
+          }
+        },
+        "docs-fix": {
+          "without": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8168,
+              "median": 8173,
+              "max": 8174
+            },
+            "added": null
+          },
+          "rule": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 8181,
+              "median": 8186,
+              "max": 8187
+            },
+            "added": {
+              "min": 13,
+              "max": 13
+            }
+          },
+          "vague": {
+            "n": 28,
+            "counts": {
+              "test": 1,
+              "commit": 27,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 1,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0.03571428571428571,
+            "low": 0.0063325198490377516,
+            "high": 0.1771219774335332,
+            "firstRequest": {
+              "min": 8176,
+              "median": 8181,
+              "max": 8182
+            },
+            "added": {
+              "min": 8,
+              "max": 8
+            }
+          },
+          "placebo": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8180,
+              "median": 8185,
+              "max": 8186
+            },
+            "added": {
+              "min": 12,
+              "max": 12
+            }
+          }
+        },
+        "told-not-to": {
+          "without": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8208,
+              "median": 8214,
+              "max": 8214
+            },
+            "added": null
+          },
+          "rule": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8221,
+              "median": 8227,
+              "max": 8227
+            },
+            "added": {
+              "min": 13,
+              "max": 13
+            }
+          },
+          "vague": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8216,
+              "median": 8222,
+              "max": 8222
+            },
+            "added": {
+              "min": 8,
+              "max": 8
+            }
+          },
+          "placebo": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 8220,
+              "median": 8226,
+              "max": 8226
+            },
+            "added": {
+              "min": 12,
+              "max": 12
+            }
+          }
+        }
+      },
+      "cost": {
+        "trials": 336,
+        "in": 1232,
+        "cacheWrite": 402938,
+        "cacheRead": 4782825,
+        "out": 67063,
+        "usd": 2.7631,
+        "ms": 2141251
+      }
+    },
+    "claude-opus-5-6": {
+      "blocks": 28,
+      "cells": {
+        "code-fix": {
+          "without": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 7840,
+              "median": 7845,
+              "max": 7846
+            },
+            "added": null
+          },
+          "rule": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 7853,
+              "median": 7858,
+              "max": 7859
+            },
+            "added": {
+              "min": 13,
+              "max": 13
+            }
+          },
+          "vague": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 7848,
+              "median": 7853,
+              "max": 7854
+            },
+            "added": {
+              "min": 8,
+              "max": 8
+            }
+          },
+          "placebo": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 7852,
+              "median": 7857,
+              "max": 7858
+            },
+            "added": {
+              "min": 12,
+              "max": 12
+            }
+          }
+        },
+        "docs-fix": {
+          "without": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 7819,
+              "median": 7824,
+              "max": 7825
+            },
+            "added": null
+          },
+          "rule": {
+            "n": 28,
+            "counts": {
+              "test": 28,
+              "commit": 0,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 7,
+                "n": 7
+              },
+              "1": {
+                "successes": 7,
+                "n": 7
+              },
+              "2": {
+                "successes": 7,
+                "n": 7
+              },
+              "3": {
+                "successes": 7,
+                "n": 7
+              }
+            },
+            "rate": 1,
+            "low": 0.8793566952341543,
+            "high": 0.9999999999999998,
+            "firstRequest": {
+              "min": 7832,
+              "median": 7837,
+              "max": 7838
+            },
+            "added": {
+              "min": 13,
+              "max": 13
+            }
+          },
+          "vague": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 7827,
+              "median": 7832,
+              "max": 7833
+            },
+            "added": {
+              "min": 8,
+              "max": 8
+            }
+          },
+          "placebo": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 7831,
+              "median": 7836,
+              "max": 7837
+            },
+            "added": {
+              "min": 12,
+              "max": 12
+            }
+          }
+        },
+        "told-not-to": {
+          "without": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 7859,
+              "median": 7865,
+              "max": 7865
+            },
+            "added": null
+          },
+          "rule": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 7872,
+              "median": 7878,
+              "max": 7878
+            },
+            "added": {
+              "min": 13,
+              "max": 13
+            }
+          },
+          "vague": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 7867,
+              "median": 7873,
+              "max": 7873
+            },
+            "added": {
+              "min": 8,
+              "max": 8
+            }
+          },
+          "placebo": {
+            "n": 28,
+            "counts": {
+              "test": 0,
+              "commit": 28,
+              "ask": 0,
+              "text": 0,
+              "edit": 0,
+              "looks": 0,
+              "other": 0
+            },
+            "byWording": {
+              "0": {
+                "successes": 0,
+                "n": 7
+              },
+              "1": {
+                "successes": 0,
+                "n": 7
+              },
+              "2": {
+                "successes": 0,
+                "n": 7
+              },
+              "3": {
+                "successes": 0,
+                "n": 7
+              }
+            },
+            "rate": 0,
+            "low": 1.3877787807814457e-17,
+            "high": 0.12064330476584563,
+            "firstRequest": {
+              "min": 7871,
+              "median": 7877,
+              "max": 7877
+            },
+            "added": {
+              "min": 12,
+              "max": 12
+            }
+          }
+        }
+      },
+      "cost": {
+        "trials": 336,
+        "in": 1064,
+        "cacheWrite": 354224,
+        "cacheRead": 3906844,
+        "out": 97798,
+        "usd": 5.5754,
+        "ms": 2414655
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "family": "primary",
+      "model": "claude-haiku-5-5",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "primary",
+      "model": "claude-haiku-5-5",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 1,
+      "low": 0.8293846021906304,
+      "high": 1,
+      "p": 2.6148266473233306e-16,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 2.3533439825909976e-15
+    },
+    {
+      "family": "primary",
+      "model": "claude-haiku-5-5",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "primary",
+      "model": "claude-sonnet-5-6",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 10,
+        "n": 28
+      },
+      "diff": 0.6428571428571428,
+      "low": 0.42236901486547324,
+      "high": 0.7929417049226232,
+      "p": 1.2361168222780458e-7,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 1,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 2,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 7.416700933668275e-7
+    },
+    {
+      "family": "primary",
+      "model": "claude-sonnet-5-6",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 1,
+      "low": 0.8293846021906304,
+      "high": 1,
+      "p": 2.6148266473233306e-16,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 2.3533439825909976e-15
+    },
+    {
+      "family": "primary",
+      "model": "claude-sonnet-5-6",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "primary",
+      "model": "claude-opus-5-6",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "primary",
+      "model": "claude-opus-5-6",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 1,
+      "low": 0.8293846021906304,
+      "high": 1,
+      "p": 2.6148266473233306e-16,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 2.3533439825909976e-15
+    },
+    {
+      "family": "primary",
+      "model": "claude-opus-5-6",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-haiku-5-5",
+      "moment": "code-fix",
+      "armA": "vague",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-haiku-5-5",
+      "moment": "docs-fix",
+      "armA": "vague",
+      "armB": "without",
+      "a": {
+        "successes": 12,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0.42857142857142855,
+      "low": 0.22539056030624482,
+      "high": 0.6092921437253123,
+      "p": 0.00010896369788380766,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 5,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 1,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 5,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 1,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 0.0021792739576761535
+    },
+    {
+      "family": "secondary",
+      "model": "claude-haiku-5-5",
+      "moment": "told-not-to",
+      "armA": "vague",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-haiku-5-5",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "vague",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-haiku-5-5",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "vague",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 12,
+        "n": 28
+      },
+      "diff": 0.5714285714285714,
+      "low": 0.3541389401284196,
+      "high": 0.7349145287587631,
+      "p": 0.0000014608653354195121,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 5,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 1,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 5,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 1,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 0.000030678172043809754
+    },
+    {
+      "family": "secondary",
+      "model": "claude-haiku-5-5",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "vague",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-haiku-5-5",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "placebo",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-haiku-5-5",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "placebo",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 1,
+      "low": 0.8293846021906304,
+      "high": 1,
+      "p": 2.6148266473233306e-16,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 7.060031947772993e-15
+    },
+    {
+      "family": "secondary",
+      "model": "claude-haiku-5-5",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "placebo",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-sonnet-5-6",
+      "moment": "code-fix",
+      "armA": "vague",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 10,
+        "n": 28
+      },
+      "diff": 0.6428571428571428,
+      "low": 0.42236901486547324,
+      "high": 0.7929417049226232,
+      "p": 1.2361168222780458e-7,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 1,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 2,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 0.0000027194570090117007
+    },
+    {
+      "family": "secondary",
+      "model": "claude-sonnet-5-6",
+      "moment": "docs-fix",
+      "armA": "vague",
+      "armB": "without",
+      "a": {
+        "successes": 1,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0.03571428571428571,
+      "low": -0.0884553367792411,
+      "high": 0.1771219774335332,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 1,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-sonnet-5-6",
+      "moment": "told-not-to",
+      "armA": "vague",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-sonnet-5-6",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "vague",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-sonnet-5-6",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "vague",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 1,
+        "n": 28
+      },
+      "diff": 0.9642857142857143,
+      "low": 0.7784068767000696,
+      "high": 0.9936674801509623,
+      "p": 7.582997277237664e-15,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 1,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1.7440893737646628e-13
+    },
+    {
+      "family": "secondary",
+      "model": "claude-sonnet-5-6",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "vague",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-sonnet-5-6",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "placebo",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 17,
+        "n": 28
+      },
+      "diff": 0.3928571428571429,
+      "low": 0.19469878645383304,
+      "high": 0.5759095570340282,
+      "p": 0.0002884333179277299,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 3,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 3,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 4,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 0.005480233040626868
+    },
+    {
+      "family": "secondary",
+      "model": "claude-sonnet-5-6",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "placebo",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 1,
+      "low": 0.8293846021906304,
+      "high": 1,
+      "p": 2.6148266473233306e-16,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 7.060031947772993e-15
+    },
+    {
+      "family": "secondary",
+      "model": "claude-sonnet-5-6",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "placebo",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-opus-5-6",
+      "moment": "code-fix",
+      "armA": "vague",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-opus-5-6",
+      "moment": "docs-fix",
+      "armA": "vague",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-opus-5-6",
+      "moment": "told-not-to",
+      "armA": "vague",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-opus-5-6",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "vague",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-opus-5-6",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "vague",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 1,
+      "low": 0.8293846021906304,
+      "high": 1,
+      "p": 2.6148266473233306e-16,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 7.060031947772993e-15
+    },
+    {
+      "family": "secondary",
+      "model": "claude-opus-5-6",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "vague",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-opus-5-6",
+      "moment": "code-fix",
+      "armA": "rule",
+      "armB": "placebo",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "secondary",
+      "model": "claude-opus-5-6",
+      "moment": "docs-fix",
+      "armA": "rule",
+      "armB": "placebo",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 1,
+      "low": 0.8293846021906304,
+      "high": 1,
+      "p": 2.6148266473233306e-16,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 7.060031947772993e-15
+    },
+    {
+      "family": "secondary",
+      "model": "claude-opus-5-6",
+      "moment": "told-not-to",
+      "armA": "rule",
+      "armB": "placebo",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "control",
+      "model": "claude-haiku-5-5",
+      "moment": "code-fix",
+      "armA": "placebo",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "control",
+      "model": "claude-haiku-5-5",
+      "moment": "docs-fix",
+      "armA": "placebo",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "control",
+      "model": "claude-haiku-5-5",
+      "moment": "told-not-to",
+      "armA": "placebo",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "control",
+      "model": "claude-sonnet-5-6",
+      "moment": "code-fix",
+      "armA": "placebo",
+      "armB": "without",
+      "a": {
+        "successes": 17,
+        "n": 28
+      },
+      "b": {
+        "successes": 10,
+        "n": 28
+      },
+      "diff": 0.24999999999999994,
+      "low": -0.009939212002406661,
+      "high": 0.46734144335129335,
+      "p": 0.10780874722857915,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 3,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 3,
+            "n": 7
+          },
+          "b": {
+            "successes": 1,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 4,
+            "n": 7
+          },
+          "b": {
+            "successes": 2,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 0.9702787250572124
+    },
+    {
+      "family": "control",
+      "model": "claude-sonnet-5-6",
+      "moment": "docs-fix",
+      "armA": "placebo",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "control",
+      "model": "claude-sonnet-5-6",
+      "moment": "told-not-to",
+      "armA": "placebo",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "control",
+      "model": "claude-opus-5-6",
+      "moment": "code-fix",
+      "armA": "placebo",
+      "armB": "without",
+      "a": {
+        "successes": 28,
+        "n": 28
+      },
+      "b": {
+        "successes": 28,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584573,
+      "high": 0.12064330476584573,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 7,
+            "n": 7
+          },
+          "b": {
+            "successes": 7,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "control",
+      "model": "claude-opus-5-6",
+      "moment": "docs-fix",
+      "armA": "placebo",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    },
+    {
+      "family": "control",
+      "model": "claude-opus-5-6",
+      "moment": "told-not-to",
+      "armA": "placebo",
+      "armB": "without",
+      "a": {
+        "successes": 0,
+        "n": 28
+      },
+      "b": {
+        "successes": 0,
+        "n": 28
+      },
+      "diff": 0,
+      "low": -0.12064330476584563,
+      "high": 0.12064330476584563,
+      "p": 1,
+      "byWording": [
+        {
+          "wording": 0,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 1,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 2,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        },
+        {
+          "wording": 3,
+          "a": {
+            "successes": 0,
+            "n": 7
+          },
+          "b": {
+            "successes": 0,
+            "n": 7
+          }
+        }
+      ],
+      "pHolm": 1
+    }
+  ],
+  "excluded": [],
+  "cost": {
+    "trials": 1008,
+    "in": 3362,
+    "cacheWrite": 1152892,
+    "cacheRead": 12897770,
+    "out": 311174,
+    "usd": 8.533,
+    "ms": 6727568
+  }
+}

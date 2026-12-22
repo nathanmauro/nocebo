@@ -1,0 +1,23 @@
+{
+  "sessions": [
+    {
+      "started": "2026-12-22T02:25:54.445Z",
+      "harness": {
+        "commit": "8d024977a35b810cd067d66d8bed6cfdedb8d194",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 40,
+      "jobs": 10,
+      "pilot": false,
+      "ended": "2026-12-22T02:40:40.451Z",
+      "stopped": "usage guard: seven_day at 0.97, status allowed"
+    }
+  ]
+}
