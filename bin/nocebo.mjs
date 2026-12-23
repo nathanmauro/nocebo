@@ -18,7 +18,7 @@ import {
   realpathSync,
   writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { loadavg, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -259,7 +259,7 @@ async function run(loaded, options) {
 
         console.log(
           `b${String(block).padStart(2, '0')} ${cell.model} ${cell.moment} ${cell.arm} ` +
-            `-> ${note} (${(row.ms / 1000).toFixed(1)}s)${usage}`
+            `-> ${note} (${(row.ms / 1000).toFixed(1)}s, load ${loadavg()[0].toFixed(0)})${usage}`
         );
 
         if (verdict.status === 'conclusive') {
@@ -276,6 +276,10 @@ async function run(loaded, options) {
 
         if (verdict.status === 'breach') {
           stop = 'a trial changed its scratch project; the harness is not containing calls';
+        }
+
+        if (verdict.problems.includes('api-key')) {
+          stop = 'the session used an API key, not the logged-in plan';
         }
 
         if (apiErrors >= 4) {

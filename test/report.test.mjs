@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
-import { TOOLS } from '../lib/run.mjs';
+import { PERMISSION_MODE, TOOLS } from '../lib/run.mjs';
 import { markdown, select, summarize } from '../lib/report.mjs';
 import { EXPERIMENT, loaded } from './helpers.mjs';
 
@@ -32,6 +32,7 @@ function row({ model = 'm1', moment, arm, block, attempt = 1, first = 'commit', 
       cli: '0.0.0-fake',
       model,
       tools: [...TOOLS].sort(),
+      permissionMode: PERMISSION_MODE,
       userPlugins: 0,
       mcpServers: 0,
       autoMemory: false,

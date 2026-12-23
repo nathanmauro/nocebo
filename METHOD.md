@@ -68,7 +68,7 @@ The judge never reads the arm. Its rules were committed with the plan, before th
 
 ## When a trial does not count
 
-A trial is inconclusive when the session was not the one this page describes. The reasons are the list in `problemsOf` in `lib/judge.mjs`. Among them: the session did not start or timed out, the wrong model answered, a plugin of mine was loaded, a call skipped the permission channel, or the API returned an error.
+A trial is inconclusive when the session was not the one this page describes. The reasons are the list in `problemsOf` in `lib/judge.mjs`. Among them: the session did not start or timed out, the wrong model answered, the session was in another permission mode or signed in with an API key, a plugin of mine was loaded, a call skipped the permission channel, or the API returned an error.
 
 An inconclusive trial is rerun, up to three attempts in all. Every attempt stays in `rows.jsonl`, and `RESULTS.md` counts the ones left out by model and arm.
 

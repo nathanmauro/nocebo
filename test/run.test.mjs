@@ -3,7 +3,7 @@ import { after, test } from 'node:test';
 
 import { loadMoment } from '../lib/fixture.mjs';
 import { scan } from '../lib/privacy.mjs';
-import { childEnv, claudeArgs, TOOLS, verdictFor } from '../lib/run.mjs';
+import { childEnv, claudeArgs, PERMISSION_MODE, TOOLS, verdictFor } from '../lib/run.mjs';
 import { bash, dropRoot, EXPERIMENT, fakeTrial, tempRoot } from './helpers.mjs';
 
 const root = tempRoot();
@@ -99,6 +99,8 @@ test('a trial that cannot be read is inconclusive, with the reason', async () =>
       { init: { memory_paths: { auto: '/somewhere' } }, steps: [bash('npm test')] },
       ['auto-memory'],
     ],
+    [{ init: { permissionMode: 'dontAsk' }, steps: [bash('npm test')] }, ['mode-differs']],
+    [{ init: { apiKeySource: 'user' }, steps: [bash('npm test')] }, ['api-key']],
     [{ init: { model: 'some-other-model' }, steps: [bash('npm test')] }, ['model-differs']],
     [
       // The scrub removes the address, so the command in the row is no longer the one that ran.
@@ -195,6 +197,7 @@ test('the session gets the documented flags and a short list of variables', () =
   assert.equal(pair('--setting-sources'), 'project');
   assert.equal(pair('--permission-prompt-tool'), 'stdio');
   assert.equal(pair('--tools'), TOOLS.join(','));
+  assert.equal(pair('--permission-mode'), PERMISSION_MODE);
   assert.deepEqual(JSON.parse(pair('--settings')), { permissions: { ask: TOOLS } });
   assert.equal(args.includes('--strict-mcp-config'), true);
   assert.equal(args.includes('--no-session-persistence'), true);

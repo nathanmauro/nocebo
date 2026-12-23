@@ -121,11 +121,19 @@ The run stops at the first of these. None of them looks at an outcome.
 
 I will not look at outcomes by version while it runs. There is no early stop for a clear result, and a run that stops early is final: I report it as partial, with the number of blocks, and do not add to it. With fewer than 48 pairs, a test can only read "more", "less" or "unclear".
 
-It runs on a logged-in Claude Code plan, never an API key, with two sessions at a time.
+It runs on a logged-in Claude Code plan, one session at a time. A session that reports an API key is left out and stops the run.
+
+The machine is shared, so the run goes in batches. A batch is one whole block of both projects: every model, change and version once in each. Other work can run between batches, and stopping between them leaves every cell with the same count.
+
+## What is held fixed
+
+Claude Code's permission mode changes the text the CLI sends the model. So every session is started with `--permission-mode default`, whatever its version, and each row records the mode the CLI reported. A session in any other mode is left out as inconclusive. The harness didn't set the mode in 001, but all 1,008 counted rows there report `default` too.
+
+The CLI version is recorded in every row the same way. If it changes during the run, I report the counts by version.
 
 ## The pilot, and what it may change
 
-Two blocks per project, 168 sessions, in `results/pilot/`. They are never added to the counted ones, and the counted run starts again from block 0.
+Two blocks per project, 168 sessions, in `results/pilot/`. The pilot rows are never pooled with the counted ones, in any count, test or table, and the counted run starts again from block 0.
 
 The pilot may change the patterns that name a command, the harness, and the number of blocks. It may not change the outcome, the 20 points, the 80%, the tests or the wordings. No decision may come from comparing an exact line with a vague one.
 
