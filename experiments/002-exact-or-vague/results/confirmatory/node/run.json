@@ -1,0 +1,460 @@
+{
+  "sessions": [
+    {
+      "started": "2026-12-23T16:40:20.491Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 1,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T16:42:25.613Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T16:44:42.009Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 2,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T16:46:47.780Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T16:54:58.340Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 3,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T16:57:02.896Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T16:59:12.624Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 4,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T17:01:40.513Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T17:21:43.880Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 5,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T17:23:42.795Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T17:25:49.033Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 6,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T17:27:57.099Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T17:46:04.369Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 7,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T17:48:18.151Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T17:50:32.265Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 8,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T17:52:49.845Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T18:21:11.980Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 9,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T18:23:32.227Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T18:26:06.187Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 10,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T18:28:42.329Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T18:59:32.644Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 11,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T19:01:52.802Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T19:04:10.726Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 12,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T19:06:32.300Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T19:25:49.850Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 13,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T19:27:55.475Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T19:29:57.483Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 14,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T19:32:19.613Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T19:52:15.249Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 15,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T19:54:17.401Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T19:56:22.298Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 16,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T19:58:26.880Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T20:09:09.881Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 17,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T20:11:14.769Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T20:13:21.363Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 18,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T20:15:22.216Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T20:18:26.683Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 19,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T20:20:28.166Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T20:22:38.058Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 20,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T20:24:45.075Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T20:30:00.380Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 21,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T20:32:11.798Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T20:34:17.407Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 22,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T20:36:41.261Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T20:40:07.836Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 23,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T20:42:21.082Z",
+      "stopped": null
+    },
+    {
+      "started": "2026-12-23T20:44:29.052Z",
+      "harness": {
+        "commit": "46f0a49d35cdb182d1b8005ad2e52dd050ce01b5",
+        "dirty": false
+      },
+      "node": "v24.16.0",
+      "platform": "darwin-arm64",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "blocks": 24,
+      "jobs": 1,
+      "pilot": false,
+      "ended": "2026-12-23T20:46:43.524Z",
+      "stopped": null
+    }
+  ]
+}
