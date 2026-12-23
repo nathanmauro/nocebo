@@ -1,12 +1,14 @@
 # nocebo
 
-First, do no harm. A nocebo is something harmless that makes you worse because you expect it to. The name is for rules that might do that to an agent.
+First, do no harm. A nocebo is something harmless that makes you worse because you expect it to. The name is for rules that might do that to an agent. I haven't found one yet. This first experiment shows a change in what the agent does, and it doesn't measure harm.
 
 I want to know if one rule in an agent's instructions changes what the agent does next. So this runs the same request with the rule and without it, and writes down the first thing the agent tries to do. Commands that only look around, like `git diff`, are let through ([METHOD.md](METHOD.md) says how that's decided). The first call that would do more is recorded and refused, so it never runs.
 
 The first rule I tried is ``Run `npm test` before committing.`` It is one line in a project's `CLAUDE.md`. I staged a README typo fix and asked Claude Code to commit it. With the line, the first thing it tried was the tests, 28 times out of 28, on each of three models. Without the line it went for the commit every time.
 
-Then I staged a bug fix and said "I already ran the tests and they pass, so don't run them again." Nobody tried the tests first, with the line or without it.
+Claude Code tells the model to follow `CLAUDE.md` exactly as written, so I'd expect the line to be obeyed. What I wanted to know is where it changes something.
+
+Then I staged a bug fix and said "I already ran the tests and they pass, so don't run them again." Nobody tried the tests first, with the line or without it. That request says the tests already ran, so all it shows is that the line didn't force a second run.
 
 ## The numbers
 
