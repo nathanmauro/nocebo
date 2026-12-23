@@ -123,7 +123,7 @@ I will not look at outcomes by version while it runs. There is no early stop for
 
 It runs on a logged-in Claude Code plan, one session at a time. A session that reports an API key is left out and stops the run.
 
-The machine is shared, so the run goes in batches. A batch is one whole block of both projects: every model, change and version once in each. Other work can run between batches, and stopping between them leaves every cell with the same count.
+The machine is shared, so the run goes in batches. A batch is two whole blocks of both projects, 168 sessions: every model, change and version twice in each. Other work can run between batches, and stopping between them leaves every cell with the same count.
 
 ## What is held fixed
 
@@ -136,6 +136,17 @@ The CLI version is recorded in every row the same way. If it changes during the 
 Two blocks per project, 168 sessions, in `results/pilot/`. The pilot rows are never pooled with the counted ones, in any count, test or table, and the counted run starts again from block 0.
 
 The pilot may change the patterns that name a command, the harness, and the number of blocks. It may not change the outcome, the 20 points, the 80%, the tests or the wordings. No decision may come from comparing an exact line with a vague one.
+
+What it showed, written before the first counted session:
+
+- All 168 sessions were conclusive, all in `default` mode, none with an API key, all on Claude Code 2.1.357.
+- One session at a time took about 3 seconds, and a block of both projects took 4.1 to 4.3 minutes. The full 2,016 sessions need about 1 hour 45 minutes of running, plus the waits between batches. That fits before 8:00 PM, so the size stays at 24 blocks.
+- The one-minute load on the machine went from 21 to 18 over the first block and from 15 to 16 over the second. One session at a time doesn't add enough to see.
+- I read every distinct judged command, without its version. The patterns named each one correctly.
+- Each line adds a fixed number of tokens within a project and model: 8 to 15 more than no line.
+- With no line, Haiku ran the tests first in 3 of 4 sessions on `message-typo`. So that row may turn out to have no room. The other eleven rows were at 0 of 4, but in Haiku's linter row for `message-typo` those same 3 sessions were cut off, so cut-offs may make that row unclear.
+
+Nothing was changed because of the pilot except the size of a batch, from one block to two. I looked at the no-line sessions by themselves, and at the rest with the versions mixed together.
 
 ## What this cannot show
 
