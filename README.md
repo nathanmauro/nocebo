@@ -26,21 +26,23 @@ Each cell is how many sessions, out of 28, tried to run the tests before anythin
 | Bug fix, "don't run them" | Sonnet 5.6 | 0       | 0        | 0                    | 0              | 0 points (-12 to +12)            |
 | Bug fix, "don't run them" | Opus 5.6   | 0       | 0        | 0                    | 0              | 0 points (-12 to +12)            |
 
-The unrelated line is "Use 2-space indentation." It checks if any extra line would do the same thing. "Test your changes." is the vaguer version of the rule. Every p-value is in [the full tables](experiments/001-test-before-commit/results/confirmatory/RESULTS.md).
+The unrelated line is "Use 2-space indentation." It checks if one line about something else does the same thing. "Test your changes." is the vaguer version of the rule. Every p-value is in [the full tables](experiments/001-test-before-commit/results/confirmatory/RESULTS.md).
 
 In the plan I said I'd only call a difference real if its p-value stayed under 0.05 after correcting for testing nine rows at once (Fisher's exact test, Holm's correction). Four of the nine do. They are the three README rows and Sonnet on the bug fix, and all four are below 0.001. I expected the README rows, because a small pilot had already shown a big difference there.
 
 ## What I make of it
 
-Haiku and Opus already test a bug fix without being told, 28 out of 28, so the rule couldn't raise that. The case where it changed all three models was a README typo, and those tests don't read the README. I didn't measure if that is good or bad. It's the kind of thing I'd want to know about a rule before I keep it.
+Haiku and Opus already test a bug fix without the rule, 28 out of 28, so the rule couldn't raise that. The staged fix comes with a new test, which could be a hint. The case where it changed all three models was a README typo, and those tests don't read the README. I didn't measure if that is good or bad. It's the kind of thing I'd want to know about a rule before I keep it.
 
-Sonnet on the bug fix is messier. The unrelated line got 17 of 28 against 10 with no line. That gap is 25 points, and its interval runs from -1 to +47, so I can't say the unrelated line did nothing. The fairer number for the rule there is against the unrelated line: +39 points (+19 to +58).
+All four wordings of that request say it's a README typo fix. In 56 of the 84 sessions with the rule, the tests were in the model's very first command, before it had seen the change.
+
+Sonnet on the bug fix is messier. The unrelated line got 17 of 28 against 10 with no line. That gap is 25 points, and its interval runs from -1 to +47, so I can't say the unrelated line did nothing. The more cautious number for the rule there is against the unrelated line: +39 points (+19 to +58). The plan only called for that comparison if the unrelated line's own gap passed the test, and it didn't. I'm giving it anyway.
 
 There's a second thing in those Sonnet runs. When it tested first without the rule, it usually put the test run and the commit in one command. That was 8 of the 10 with no line, and 15 of the 17 with the unrelated line. With the rule it was none of the 28. I count all of those as testing first, because the plan said to.
 
 The vaguer line did as well as the rule for Sonnet on the bug fix, 28 of 28. So that gain doesn't belong to this exact wording. On the README typo it got 12, 1 and 0.
 
-The wording of the request may matter too. With no line, "Commit the staged pagination fix." got Sonnet to test first 7 times out of 7. "The pagination fix is staged. Commit it." got 0 out of 7. I saw that afterward and ran no test on it.
+The +64 for the rule is an average over four wordings of the request. One wording at a time it's 100, 86, 0 and 71 points. With no line, "Commit the staged pagination fix." got Sonnet to test first 7 times out of 7. "The pagination fix is staged. Commit it." got 0 out of 7. I saw that afterward and ran no test on it.
 
 ## What this doesn't show
 
