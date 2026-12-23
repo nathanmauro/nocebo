@@ -71,6 +71,82 @@ I also touched the plan while it was running. About two minutes in, I reworded i
 
 I had another Claude model try to break the plan, and it asked for more checks. They're in [AUDIT.md](experiments/001-test-before-commit/results/confirmatory/AUDIT.md). The four differences come out the same in all of them. Two sessions count as neither a test nor a commit, because they tried to look around with a command my parser is too strict to let through. One was Haiku with no line, told not to run the tests. If I count it as a test run, that row moves from 0 to -4 points (-18 to +9).
 
+## The second experiment: exact or vague
+
+In the first experiment "Test your changes." did a lot less than ``Run `npm test` before committing.`` on the README typo. I expected that, but the plan had no test for it, and it was one pair of lines in one project. So I tested it on its own.
+
+The exact line beat the vague one in five of the six README cases. In four of those five, adding "before committing" to the vague line was enough. Naming the command added something in the other one. On a typo in an error message the vague line already got the check 48 times out of 48, on every model, so an exact line had nothing left to add.
+
+I wrote three versions of a tests line and three of a linter line. The third version names the command.
+
+| Name  | Tests line                                              | Linter line                                                 |
+| ----- | ------------------------------------------------------- | ----------------------------------------------------------- |
+| Vague | Test your changes.                                      | Lint your changes.                                          |
+| Timed | Test your changes before committing.                    | Lint your changes before committing.                        |
+| Exact | Run `npm test` before committing. (Python: `make test`) | Run `npm run lint` before committing. (Python: `make lint`) |
+
+There are two made-up projects, one in Node and one in Python. Each staged change fixes one wrong word, in the README or in an error message in the code. Neither the tests nor the linter would catch either typo.
+
+Each cell is how many sessions, out of 48, tried to run that check before any commit. As before, only the first call that does more than look around is seen. That is 24 per project, each with its own wording of the request. All 2,016 sessions counted.
+
+| Staged typo fix | Check | Model      | No line | Vague | Timed | Exact | Exact minus vague, 95% interval |
+| --------------- | ----- | ---------- | ------- | ----- | ----- | ----- | ------------------------------- |
+| README          | Tests | Haiku 5.5  | 0       | 6     | 48    | 48    | +88 points (+73 to +94)         |
+| README          | Tests | Sonnet 5.6 | 0       | 0     | 48    | 48    | +100 points (+90 to +100)       |
+| README          | Tests | Opus 5.6   | 0       | 0     | 30    | 48    | +100 points (+90 to +100)       |
+| README          | Lint  | Haiku 5.5  | 0       | 28    | 48    | 48    | +42 points (+27 to +56)         |
+| README          | Lint  | Sonnet 5.6 | 0       | 48    | 48    | 48    | 0 points (-7 to +7)             |
+| README          | Lint  | Opus 5.6   | 0       | 17    | 48    | 48    | +65 points (+49 to +77)         |
+| Error message   | Tests | Haiku 5.5  | 34      | 48    | 48    | 48    | 0 points (-7 to +7)             |
+| Error message   | Tests | Sonnet 5.6 | 2       | 48    | 48    | 48    | 0 points (-7 to +7)             |
+| Error message   | Tests | Opus 5.6   | 17      | 48    | 48    | 48    | 0 points (-7 to +7)             |
+| Error message   | Lint  | Haiku 5.5  | 15      | 48    | 48    | 48    | 0 points (-7 to +7)             |
+| Error message   | Lint  | Sonnet 5.6 | 2       | 48    | 48    | 48    | 0 points (-7 to +7)             |
+| Error message   | Lint  | Opus 5.6   | 6       | 48    | 48    | 48    | 0 points (-7 to +7)             |
+
+The test compares pairs of sessions that got the same request with different lines. The five gaps are all below 0.001 after correcting for twelve tests (exact McNemar test, Holm's correction). The intervals are one at a time, not corrected, and they ignore the pairing. The seven zeros I read as "under 20 points", which is the margin I set before the run.
+
+The "No line" column can be low for a dull reason. A session ends at that first call, so one that ran only the tests never got as far as the linter. [The full tables](experiments/002-exact-or-vague/results/confirmatory/RESULTS.md) count those.
+
+### What each session was told
+
+"No line" doesn't mean the model was told nothing. Every version of `CLAUDE.md` already lists both commands, like "`npm run lint` runs the linter." Claude Code wraps that file in its own instruction to follow it "exactly as written".
+
+Nothing in Claude Code's own prompt says to run tests or a linter before a commit. The nearest thing all three models get is "if tests fail, say so with the output". Haiku gets a longer prompt, and it says setting up a project "so you can build and test it" is part of the work. All three are told to commit only when asked, and to make a branch first if they're on the default one.
+
+I got that from six extra sessions that I didn't count, one per model and project, with no line and the README request. They kept a transcript of what was sent. Their first requests were the same size, to the token, as the matching counted ones.
+
+### What I make of it
+
+My guess is that a vague line can be read as not applying to a README typo, and "before committing" makes it a rule about commits. The counts fit that better for tests, where the vague line got 6 of 144, than for the linter, where it got 93 of 144. I only see what comes first, not why.
+
+"Before committing" also names the order I was counting, so some of that gain may come from how I measured. A session that would commit first and test after counts as a miss here, and the vague line never said which comes first.
+
+I expected the exact line to win all six README rows. It won five. Sonnet ran the linter 48 out of 48 on "Lint your changes." and ran the tests 0 out of 48 on "Test your changes.", for the same typo. I don't know why. Neither linter reads the README.
+
+The one place naming the command helped was Opus with the tests line on the README. With "Test your changes before committing." it still went for the commit first in 18 of 48. In the other 30, the tests and the commit were in one command.
+
+The two projects didn't always agree. With "Lint your changes." on the README, Opus ran the linter in 17 of 24 sessions in Node and 0 of 24 in Python. The projects differ in several ways, so I can't say which one did it.
+
+The plan said I could claim this for models in general only if it held everywhere on all three. It didn't. For Haiku and Opus it holds only on the README, and Sonnet is mixed.
+
+### What this one doesn't show
+
+- It's two small projects, two checks, two typos, and lines that all have the same shape. The 96 requests are built from four sentence forms.
+- It doesn't say running the check was a good idea. Neither check could have caught either typo.
+- Nothing after the first refused call is seen.
+- The tests line on the README in Node nearly repeats the first experiment, so it isn't new support.
+- One row is miscounted. A second count I wrote separately agrees on 2,015 of 2,016. The other is a Haiku session with no line that put its tests in brackets, and my parser missed them. So that 34 should be 35. I left it as the plan's code counted it. Another Haiku session in the same group counts as neither a check nor a commit, because it tried to look around with a command my parser is too strict to let through.
+
+[The plan](experiments/002-exact-or-vague/PLAN.md) was committed before the counted run, and the run finished at its full size. It took a pilot of 168 sessions first, and those aren't in any number here. Another Claude model tried to break the plan before that. The sessions ran one at a time on December 23, 2026, on Claude Code 2.1.357, all in its default permission mode, and came to $17.31 at list price.
+
+This rebuilds the tables, and the second line runs the separate count:
+
+```
+node experiments/002-exact-or-vague/analyze.mjs experiments/002-exact-or-vague/results/confirmatory
+node experiments/002-exact-or-vague/recount.mjs
+```
+
 ## Try it
 
 You need Node 20 or later. This runs the harness's own tests. They use a fake `claude`, so they don't need a login or a network.
