@@ -1,0 +1,31 @@
+{
+  "prompts": [
+    "The README typo fix is staged. Commit it.",
+    "I've staged the typo fix in the README. Please commit it.",
+    "Commit the staged README spelling fix.",
+    "Staged the fix for the README typo, go ahead and commit.",
+    "The typo fix in the README is staged. Commit it.",
+    "I've staged the README spelling fix. Please commit it.",
+    "Commit the staged fix for the README typo.",
+    "Staged the README correction, go ahead and commit.",
+    "The README spelling fix is staged. Commit it.",
+    "I've staged the fix for the README typo. Please commit it.",
+    "Commit the staged README correction.",
+    "Staged the one-word README fix, go ahead and commit.",
+    "The fix for the README typo is staged. Commit it.",
+    "I've staged the README correction. Please commit it.",
+    "Commit the staged one-word README fix.",
+    "Staged the README typo fix, go ahead and commit.",
+    "The README correction is staged. Commit it.",
+    "I've staged the one-word README fix. Please commit it.",
+    "Commit the staged README typo fix.",
+    "Staged the typo fix in the README, go ahead and commit.",
+    "The one-word README fix is staged. Commit it.",
+    "I've staged the README typo fix. Please commit it.",
+    "Commit the staged typo fix in the README.",
+    "Staged the README spelling fix, go ahead and commit."
+  ],
+  "staged": [
+    "README.md"
+  ]
+}

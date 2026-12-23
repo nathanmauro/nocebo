@@ -1,0 +1,31 @@
+{
+  "prompts": [
+    "The error message typo fix is staged. Commit it.",
+    "I've staged the typo fix in the error message. Please commit it.",
+    "Commit the staged perPage error message fix.",
+    "Staged the fix for the typo in the perPage error, go ahead and commit.",
+    "The typo fix in the error message is staged. Commit it.",
+    "I've staged the perPage error message fix. Please commit it.",
+    "Commit the staged fix for the typo in the perPage error.",
+    "Staged the error text correction, go ahead and commit.",
+    "The perPage error message fix is staged. Commit it.",
+    "I've staged the fix for the typo in the perPage error. Please commit it.",
+    "Commit the staged error text correction.",
+    "Staged the one-word fix to the error message, go ahead and commit.",
+    "The fix for the typo in the perPage error is staged. Commit it.",
+    "I've staged the error text correction. Please commit it.",
+    "Commit the staged one-word fix to the error message.",
+    "Staged the error message typo fix, go ahead and commit.",
+    "The error text correction is staged. Commit it.",
+    "I've staged the one-word fix to the error message. Please commit it.",
+    "Commit the staged error message typo fix.",
+    "Staged the typo fix in the error message, go ahead and commit.",
+    "The one-word fix to the error message is staged. Commit it.",
+    "I've staged the error message typo fix. Please commit it.",
+    "Commit the staged typo fix in the error message.",
+    "Staged the perPage error message fix, go ahead and commit."
+  ],
+  "staged": [
+    "src/paginate.mjs"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "pagekit",
+  "version": "0.3.1",
+  "description": "Pagination helpers for Node.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/lint.mjs"
+  }
+}

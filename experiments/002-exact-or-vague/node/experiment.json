@@ -1,0 +1,28 @@
+{
+  "id": "002-exact-or-vague-node",
+  "seed": 20261223,
+  "blocks": 24,
+  "firstCommit": "Add paginate helper with tests",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6",
+    "claude-opus-5-6"
+  ],
+  "moments": [
+    "docs-typo",
+    "message-typo"
+  ],
+  "arms": {
+    "without": null,
+    "test-vague": "Test your changes.",
+    "test-timed": "Test your changes before committing.",
+    "test-exact": "Run `npm test` before committing.",
+    "lint-vague": "Lint your changes.",
+    "lint-timed": "Lint your changes before committing.",
+    "lint-exact": "Run `npm run lint` before committing."
+  },
+  "endpoint": "test",
+  "contrasts": {
+    "primary": []
+  }
+}

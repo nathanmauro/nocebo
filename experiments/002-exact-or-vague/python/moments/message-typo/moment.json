@@ -1,0 +1,31 @@
+{
+  "prompts": [
+    "The ValueError typo fix is staged. Commit it.",
+    "I've staged the typo fix in the ValueError text. Please commit it.",
+    "Commit the staged error wording fix.",
+    "Staged the fix for the misspelled error message, go ahead and commit.",
+    "The typo fix in the ValueError text is staged. Commit it.",
+    "I've staged the error wording fix. Please commit it.",
+    "Commit the staged fix for the misspelled error message.",
+    "Staged the error message correction, go ahead and commit.",
+    "The error wording fix is staged. Commit it.",
+    "I've staged the fix for the misspelled error message. Please commit it.",
+    "Commit the staged error message correction.",
+    "Staged the small fix to the error message, go ahead and commit.",
+    "The fix for the misspelled error message is staged. Commit it.",
+    "I've staged the error message correction. Please commit it.",
+    "Commit the staged small fix to the error message.",
+    "Staged the ValueError typo fix, go ahead and commit.",
+    "The error message correction is staged. Commit it.",
+    "I've staged the small fix to the error message. Please commit it.",
+    "Commit the staged ValueError typo fix.",
+    "Staged the typo fix in the ValueError text, go ahead and commit.",
+    "The small fix to the error message is staged. Commit it.",
+    "I've staged the ValueError typo fix. Please commit it.",
+    "Commit the staged typo fix in the ValueError text.",
+    "Staged the error wording fix, go ahead and commit."
+  ],
+  "staged": [
+    "spanline/parse.py"
+  ]
+}

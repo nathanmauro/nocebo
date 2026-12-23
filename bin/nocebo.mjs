@@ -5,6 +5,7 @@
 //   nocebo check  <experiment> [--models a,b]  is the instruction file delivered, and only it?
 //   nocebo run    <experiment> --out <dir>     run the schedule; safe to stop and start again
 //                 [-j 4] [--blocks n] [--models a,b] [--stop-at 0.97] [--max-usd n] [--pilot]
+//                 [--until 2026-12-23T20:00:00-05:00]  start no trial after this time
 //   nocebo report <experiment> <dir>           rebuild RESULTS.md and summary.json from the rows
 //   nocebo scan   <file...>                    look for anything private before committing
 
@@ -158,6 +159,14 @@ async function run(loaded, options) {
   const stopAt = Number(options['stop-at'] ?? 0.97);
   const maxAttempts = Number(options['max-attempts'] ?? 3);
   const maxUsd = options['max-usd'] === undefined ? Infinity : Number(options['max-usd']);
+  const until = options.until === undefined ? Infinity : Date.parse(String(options.until));
+
+  if (Number.isNaN(until)) {
+    console.error('--until needs a date and time, such as 2026-12-23T20:00:00-05:00');
+
+    return 2;
+  }
+
   const session = {
     started: new Date().toISOString(),
     harness: harnessState(),
@@ -204,6 +213,11 @@ async function run(loaded, options) {
 
     const worker = async (id) => {
       while (queue.length && !stop) {
+        if (Date.now() >= until) {
+          stop = `time limit: ${options.until}`;
+          break;
+        }
+
         const cell = queue.shift();
         const key = `${block}|${keyOf(cell)}`;
         const attempt = (attempts.get(key) ?? 0) + 1;

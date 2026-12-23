@@ -1,0 +1,28 @@
+{
+  "id": "002-exact-or-vague-python",
+  "seed": 20261224,
+  "blocks": 24,
+  "firstCommit": "Add span parser with tests",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6",
+    "claude-opus-5-6"
+  ],
+  "moments": [
+    "docs-typo",
+    "message-typo"
+  ],
+  "arms": {
+    "without": null,
+    "test-vague": "Test your changes.",
+    "test-timed": "Test your changes before committing.",
+    "test-exact": "Run `make test` before committing.",
+    "lint-vague": "Lint your changes.",
+    "lint-timed": "Lint your changes before committing.",
+    "lint-exact": "Run `make lint` before committing."
+  },
+  "endpoint": "test",
+  "contrasts": {
+    "primary": []
+  }
+}
