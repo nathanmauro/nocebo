@@ -73,7 +73,7 @@ I had another Claude model try to break the plan, and it asked for more checks. 
 
 ## The second experiment: exact or vague
 
-In the first experiment "Test your changes." did a lot less than ``Run `npm test` before committing.`` on the README typo. I expected that, but the plan had no test for it, and it was one pair of lines in one project. So I tested it on its own.
+In the first experiment "Test your changes." did a lot less than ``Run `npm test` before committing.`` on the README typo. I expected that, but the plan only let me claim the rule against no line, and it was one pair of lines in one project. So I tested it on its own.
 
 The exact line beat the vague one in five of the six README cases. In four of those five, adding "before committing" to the vague line was enough. Naming the command added something in the other one. On a typo in an error message the vague line already got the check 48 times out of 48, on every model, so an exact line had nothing left to add.
 

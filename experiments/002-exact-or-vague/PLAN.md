@@ -155,3 +155,9 @@ Nothing was changed because of the pilot except the size of a batch, from one bl
 - Whether running the check was a good idea. Neither check could catch either typo.
 - What happens after the first refused call.
 - That "exact" in general is what matters. Two lines of each kind is a small sample of lines, and both exact lines have the same shape.
+
+## Corrected after the run
+
+Added on December 23, 2026, after I had seen the results. Nothing above this heading has changed since the counted run started.
+
+- "I read it off the counts afterward" is wrong. The plan for 001 predicted that the vague line would do less on the README typo, and it had a secondary test for it. It let me make claims only from the rule against no line.
