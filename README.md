@@ -71,7 +71,7 @@ I'd expect it to cost about $0.36 at list price. That's an estimate: my 2,016 se
 
 `--blocks` is the number of rounds. `--pilot` marks the rows as a trial run, so they can't pass for the real one.
 
-This writes the tables from your round to `try-002/RESULTS.md`. The Python half will be empty.
+This writes the tables from your round to `try-002/RESULTS.md`. What each session did is under "Every count: node". With one round the comparison at the top will read "unclear", and the Python half is empty. The file calls your rows pilot trials because of `--pilot`.
 
 ```
 node experiments/002-exact-or-vague/analyze.mjs ./try-002
@@ -99,7 +99,7 @@ node experiments/002-exact-or-vague/recount.mjs
 
 To try your own line, copy the `experiments/001-test-before-commit` folder without its `results`, and change the line after `"rule"` in `experiment.json`. It still counts who tests first. To count something else, like who commits first, change `endpoint` to one of the actions named in METHOD.md. Then run it, and point `report` at your copy and your `--out` folder for the tables.
 
-[METHOD.md](METHOD.md) has how a trial works, what counts, and how the agent gets stopped. [The plan for experiment 002](experiments/002-exact-or-vague/PLAN.md) has what it counts and tests differently. Run it from a clone. The `nocebo` package on npm is still an empty placeholder.
+[METHOD.md](METHOD.md) has how a trial works, what counts, and how the agent gets stopped. Run it from a clone. The `nocebo` package on npm is still an empty placeholder.
 
 ## Experiment 001: one rule, with and without
 
