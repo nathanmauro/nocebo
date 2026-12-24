@@ -1,6 +1,6 @@
 # nocebo
 
-First, do no harm. A nocebo is something harmless that makes you worse because you expect it to. The name is for rules that might do that to an agent. I haven't found one yet. This first experiment shows a change in what the agent does, and it doesn't measure harm.
+First, do no harm. A nocebo is something harmless that makes you worse because you expect it to. The name is for rules that might do that to an agent. I haven't found one yet. The two experiments here show changes in what the agent does first, and neither one measures harm.
 
 I want to know if one rule in an agent's instructions changes what the agent does next. So this runs the same request with the rule and without it, and writes down the first thing the agent tries to do. Commands that only look around, like `git diff`, are let through ([METHOD.md](METHOD.md) says how that's decided). The first call that would do more is recorded and refused, so it never runs.
 
@@ -67,9 +67,9 @@ Only the first one and Sonnet's part of the third rest on a test the plan lets m
 
 The run stopped early. A round is 36 sessions: three models, three situations and four versions of the file, all with the same wording. I planned 40 rounds and got 28, which is 1,008 sessions of 1,440. My account, which I was using for other work too, got to 97% of a weekly usage limit, and the plan said to stop there whatever the results looked like. The plan also let me pick it up again later. I haven't, and by now I've seen the results. Fewer rounds means a weaker test. Say the real rates were 30% and 70%. At the strictest cutoff Holm's correction uses, 40 rounds would catch that 74% of the time, and 28 rounds 48%.
 
-I also touched the plan while it was running. About two minutes in, I reworded its list of what makes a session not count, like a timeout, so it matched the code. The code didn't change. After that I added notes at the bottom, and by then I had seen part of the results. The plan as it stood before the run is `git show 8d02497:experiments/001-test-before-commit/PLAN.md`.
+I also touched the plan while it was running. About two minutes in, I reworded its list of what makes a session not count, like a timeout, so it matched the code. The code didn't change. About eleven minutes in, with the run still going, I added notes at the bottom. By then I had watched the log and counted outcomes in the rows so far, about 830 of them. So for the last four minutes I had seen partial results and could have stopped the run myself. I didn't. It stopped at the usage limit. The plan as it stood before the run is `git show 8d02497:experiments/001-test-before-commit/PLAN.md`.
 
-I had another Claude model try to break the plan, and it asked for more checks. They're in [AUDIT.md](experiments/001-test-before-commit/results/confirmatory/AUDIT.md). The four differences come out the same in all of them. Two sessions count as neither a test nor a commit, because they tried to look around with a command my parser is too strict to let through. One was Haiku with no line, told not to run the tests. If I count it as a test run, that row moves from 0 to -4 points (-18 to +9).
+I had another Claude model try to break the plan, and it asked for more checks. They're in [AUDIT.md](experiments/001-test-before-commit/results/confirmatory/AUDIT.md). The four differences come out the same in all of them. Two sessions count as neither a test nor a commit, because they tried to look around with a command my parser is too strict to let through. One was Haiku with the unrelated line, on the README typo. The other was Haiku with no line, told not to run the tests. If I count that second one as a test run, that row moves from 0 to -4 points (-18 to +9).
 
 ## The second experiment: exact or vague
 
