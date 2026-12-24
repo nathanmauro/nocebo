@@ -1,7 +1,7 @@
 {
   "name": "nocebo",
   "version": "0.0.0",
-  "description": "Does one rule change what your agent does first? Run it with and without. First, do no harm.",
+  "description": "Run Claude Code on the same request with and without one CLAUDE.md line, and record the first thing it tries.",
   "license": "MIT",
   "keywords": [
     "agents",
