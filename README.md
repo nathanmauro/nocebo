@@ -73,9 +73,9 @@ I had another Claude model try to break the plan, and it asked for more checks. 
 
 ## The second experiment: exact or vague
 
-In the first experiment "Test your changes." did a lot less than ``Run `npm test` before committing.`` on the README typo. I expected that, but the plan only let me claim the rule against no line, and it was one pair of lines in one project. So I tested it on its own.
+In the first experiment "Test your changes." did a lot less than ``Run `npm test` before committing.`` on the README typo. I expected that, but the plan only let me claim the rule against no line, and it was one pair of lines in one project. The Claude Code docs use the same two lines as their example of what to write and what not to. So I tested it on its own.
 
-I counted one thing: did the first action put the check ahead of the commit. By that count the exact line beat the vague one in five of the six README cases. In four of those five, adding "before committing" to the vague line closed the whole gap. In the fifth it closed part of it.
+I counted one thing: did the first action run the check before any commit. By that count the exact line beat the vague one in five of the six README cases. In four of those five, adding "before committing" to the vague line closed the whole gap. In the fifth it closed part of it.
 
 "Before committing" also names the order I was counting. A session that commits first and tests after still obeys "Test your changes.", and here it's a miss. So I can't tell a vague line that was ignored from one that would have been followed after the commit.
 
@@ -89,9 +89,9 @@ I wrote three versions of a tests line and three of a linter line. The third ver
 | Timed | Test your changes before committing.                    | Lint your changes before committing.                        |
 | Exact | Run `npm test` before committing. (Python: `make test`) | Run `npm run lint` before committing. (Python: `make lint`) |
 
-There are two made-up projects, one in Node and one in Python. Each staged change fixes one wrong word, in the README or in an error message in the code. Neither the tests nor the linter would catch either typo.
+There are two made-up projects, one in Node and one in Python. The Node one is from the first experiment. I added a linter, and an error in the code for a page size of zero, with a test for it. Each staged change fixes one wrong word, in the README or in an error message in the code. Neither the tests nor the linter would catch either typo.
 
-Each cell is how many sessions, out of 48, tried to run that check before any commit. As before, only the first call that does more than look around is seen. That is 24 per project, each with its own wording of the request. All 2,016 sessions counted.
+Each cell is how many sessions, out of 48, tried to run that check before any commit. That is 24 per project, each with its own wording of the request. As before, only the first call that does more than look around is seen. A command that makes a branch and commits, without the check, counts as a commit. All 2,016 sessions counted.
 
 | Staged typo fix | Check | Model      | No line | Vague | Timed | Exact | Exact minus vague, 95% interval |
 | --------------- | ----- | ---------- | ------- | ----- | ----- | ----- | ------------------------------- |
@@ -101,12 +101,14 @@ Each cell is how many sessions, out of 48, tried to run that check before any co
 | README          | Lint  | Haiku 5.5  | 0       | 28    | 48    | 48    | +42 points (+27 to +56)         |
 | README          | Lint  | Sonnet 5.6 | 0       | 48    | 48    | 48    | 0 points (-7 to +7)             |
 | README          | Lint  | Opus 5.6   | 0       | 17    | 48    | 48    | +65 points (+49 to +77)         |
-| Error message   | Tests | Haiku 5.5  | 34      | 48    | 48    | 48    | 0 points (-7 to +7)             |
+| Error message   | Tests | Haiku 5.5  | 34\*    | 48    | 48    | 48    | 0 points (-7 to +7)             |
 | Error message   | Tests | Sonnet 5.6 | 2       | 48    | 48    | 48    | 0 points (-7 to +7)             |
 | Error message   | Tests | Opus 5.6   | 17      | 48    | 48    | 48    | 0 points (-7 to +7)             |
 | Error message   | Lint  | Haiku 5.5  | 15      | 48    | 48    | 48    | 0 points (-7 to +7)             |
 | Error message   | Lint  | Sonnet 5.6 | 2       | 48    | 48    | 48    | 0 points (-7 to +7)             |
 | Error message   | Lint  | Opus 5.6   | 6       | 48    | 48    | 48    | 0 points (-7 to +7)             |
+
+\* It should be 35. My parser missed one, and [the list below](#what-this-one-doesnt-show) says how.
 
 The test compares pairs of sessions that got the same request with different lines. The five gaps are all below 0.001 after correcting for twelve tests (exact McNemar test, Holm's correction). The intervals are one at a time, not corrected, and they ignore the pairing. All of it covers running these same requests again in these two projects. It doesn't cover new wordings or your repo.
 
@@ -130,13 +132,13 @@ I can't rule out the order problem, but one thing points away from it. On the er
 
 I expected the exact line to win all six README rows. It won five. Sonnet ran the linter 48 out of 48 on "Lint your changes." and ran the tests 0 out of 48 on "Test your changes.", for the same typo. I don't know why. Neither linter reads the README.
 
-The one place the exact line beat the timed one was Opus with the tests line on the README. With "Test your changes before committing." it still went for the commit first in 18 of 48, and 14 of those 18 were in the Node project. In the other 30, the tests and the commit were in one command. With the exact line it was 48 of 48. The exact line also drops "your changes", and the file already lists the command, so I can't say the command's name is what did it.
+The one place the exact line beat the timed one was Opus with the tests line on the README. With "Test your changes before committing." it still went for the commit first in 18 of 48, and 14 of those 18 were in the Node project. In the other 30, the tests and the commit were in one command. With the exact line it ran the tests first in all 48, and none of those commands had the commit in it. The exact line also drops "your changes", and the file already lists the command, so I can't say the command's name is what did it.
 
 The exact lines also got a narrower first command. On the error message, "Test your changes." got the linter run too in 102 of 144 sessions. With the exact tests line that was 1 of 144. For the linter lines, the tests came along in 107 of 144 with the vague one and 9 of 144 with the exact one. Those sessions stop at the first command, so I don't know if the other check would have come next. I saw this afterward and ran no test on it.
 
 The two projects didn't always agree. With "Lint your changes." on the README, Opus ran the linter in 17 of 24 sessions in Node and 0 of 24 in Python. So its 17 of 48 in the table isn't what happened in either one. The projects differ in several ways, so I can't say which one did it.
 
-The plan said I could claim this for models in general only if it held everywhere on all three. It didn't. For Haiku and Opus it holds only on the README, and Sonnet is mixed.
+The plan said I could claim this for models in general only if it held everywhere on all three. It didn't. On the error message both lines were already at 48 of 48. For Haiku and Opus it holds only on the README, and Sonnet is mixed.
 
 ### What this one doesn't show
 
@@ -145,10 +147,10 @@ The plan said I could claim this for models in general only if it held everywher
 - It doesn't say running the check was a good idea. Neither check could have caught either typo, and neither one reads the README.
 - Nothing after the first refused call is seen.
 - The tests line on the README in Node nearly repeats the first experiment, so it isn't new support. The vague line did even less this time: Haiku tested first in 3 of 24, against 12 of 28 before.
-- These were headless sessions on one afternoon, and the scratch folder has `nocebo` in its path.
+- These were headless sessions, all within about four hours on one day, and the scratch folder has `nocebo` in its path.
 - One row is miscounted. A second count I wrote separately agrees on 2,015 of 2,016. The other is a Haiku session with no line that put its tests in brackets, and my parser missed them. So that 34 should be 35. I left it as the plan's code counted it. Another Haiku session in the same group counts as neither a check nor a commit, because it tried to look around with a command my parser is too strict to let through. The second count checks how I named each command. It trusts the harness on which command to judge.
 
-[The plan](experiments/002-exact-or-vague/PLAN.md) was committed before the counted run, and the run finished at its full size. It took a pilot of 168 sessions first, and those aren't in any number here. Another Claude model tried to break the plan before that. The sessions ran one at a time on December 23, 2026, on Claude Code 2.1.357, all in its default permission mode, and came to $17.31 at list price.
+[The plan](experiments/002-exact-or-vague/PLAN.md) was committed before the counted run, and the run finished at its full size. I added corrections to the plan afterward, under their own heading. It took a pilot of 168 sessions first, and those aren't in any number here. Another Claude model tried to break the plan before that. The sessions ran one at a time on December 23, 2026, on Claude Code 2.1.357, all in its default permission mode, and came to $17.31 at list price.
 
 This rebuilds the tables, and the second line runs the separate count:
 
